@@ -74,7 +74,7 @@
 
 ## Node.js
 
-- [node-build の定義が古いとき、Node.js を nodenv に手で入れる](node/nodenv-install-from-tarball.md)
+- [node-build の定義が古くて、nodenv で Node.js を入れられないとき](node/nodenv-install-from-tarball.md)
 - [Node.js の型ストリップで、拡張子なしで import し合う .ts を読む](node/register-hooks-extensionless-ts.md)
 
 ## pnpm
