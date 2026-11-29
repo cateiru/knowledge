@@ -79,6 +79,7 @@
 
 - [pnpm --filter で deploy スクリプトを動かすには run が必要](pnpm/filter-run-deploy.md)
 - [モノレポで共通の依存のバージョンを pnpm の catalogs でまとめる](pnpm/catalogs-shared-deps.md)
+- [pnpm exec の前の install が root 所有のファイルで失敗し、コマンドが見つからない](pnpm/verify-deps-before-run-permission-denied.md)
 
 ## GitHub
 
