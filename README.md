@@ -36,6 +36,7 @@
 
 - [Claude Code に作業の知識を毎回書き留めさせる](claude-code/knowledge-recording.md)
 - [バックグラウンドのコマンドの「完了」の通知が、終わる前に届くことがある](claude-code/background-task-early-notification.md)
+- [本番サーバーの Claude Code にデプロイを頼み、問題が出たら直して頼み直す](claude-code/delegate-deploy-to-server-session.md)
 
 ## Next.js
 
