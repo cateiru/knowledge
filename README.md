@@ -30,6 +30,7 @@
 - [Hono の API と Vite の React SPA を 1 つの Worker で配信する](cloudflare/workers-hono-api-vite-spa.md)
 - [Workers で大きな zip を R2 へ少しずつ書き出す](cloudflare/workers-streaming-zip-to-r2.md)
 - [next dev（getPlatformProxy）では、同じ Worker の Workflow を呼べない](cloudflare/workflows-get-platform-proxy.md)
+- [postgres.js v4 を OpenNext と Hyperdrive で使うときは workerd 版をバンドルさせる](cloudflare/postgres-js-v4-hyperdrive-workerd.md)
 
 ## Claude Code
 
@@ -65,6 +66,8 @@
 - [sudo を使わずに、コンテナが root で作ったファイルを消す](docker/remove-root-owned-files.md)
 - [node の slim イメージで wrangler dev（workerd）が起動しない](docker/node-slim-ca-certificates.md)
 - [長く動かしっぱなしの next dev がメモリを食い尽くす](docker/next-dev-memory-growth.md)
+- [Node.js 25 以降のイメージで `corepack enable` が失敗する](docker/node25-corepack-not-bundled.md)
+- [postgres イメージのメジャーバージョンを上げると、volume のデータが使われなくなる](docker/postgres-major-upgrade-pgdata.md)
 
 ## Node.js
 
