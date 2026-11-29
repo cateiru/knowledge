@@ -70,18 +70,18 @@ react-aria（3.53.1 で確認）の `usePreventScroll` は、ダイアログを�
 
 右だけ空ける `stable` では、中身はスクロールバーを除いた幅の中で中央に置かれるため、画面全体が 7.5px 左に寄って見える。ページにはもともと左右の余白（ここでは 16px）があるので、スクロールバーをその右の余白の中に収め、中身は画面の中央に置くようにした。スクロールバーが中身に重なる環境（スマートフォン・macOS の既定）と同じ見た目にするということ。
 
-CSS だけではスクロールバーの幅を取り出せない（ルートに `scrollbar-gutter: stable` があると `100vw` もスクロールバーを除いた幅になる）ので、JS で測って CSS 変数に入れる。
+CSS だけではスクロールバーの分の幅を取り出せない（ルートに `scrollbar-gutter: stable` があると `100vw` もスクロールバーを除いた幅になる）ので、JS で測って CSS 変数に入れる。
 
 ```ts
 export function watchScrollbarWidth(): void {
   const root = document.documentElement;
   const measure = () => {
-    const probe = document.createElement("div");
-    probe.style.cssText =
-      "position:absolute;top:0;left:0;width:100px;height:100px;overflow:scroll;visibility:hidden;pointer-events:none";
-    root.appendChild(probe);
-    const width = `${probe.offsetWidth - probe.clientWidth}px`;
-    probe.remove();
+    // スクロールバーを含む画面の幅から、html の幅（空けた分を除く）を引く
+    const gutter = Math.max(
+      0,
+      window.innerWidth - root.getBoundingClientRect().width,
+    );
+    const width = `${gutter}px`;
     if (root.style.getPropertyValue("--scrollbar-width") !== width) {
       root.style.setProperty("--scrollbar-width", width);
     }
@@ -92,7 +92,7 @@ export function watchScrollbarWidth(): void {
 }
 ```
 
-`overflow: scroll` の要素の `offsetWidth - clientWidth` がスクロールバーの幅になる。スクロールバーが重なる環境では 0px になる（Playwright の `isMobile: true` で 0px を確認）。
+`html` の `scrollbar-gutter: stable` が効いた状態で測る必要があるので、CSS を読み込んだあとに呼ぶ。スクロールバーが重なる環境では 0px になる（Playwright の `isMobile: true` で 0px を確認）。スマートフォンで拡大したときなど、`innerWidth` のほうが狭くなる場合に備えて 0 未満にしない。
 
 ページの中身を包む要素をその幅だけ右へ広げ、広げた分を `body` で切り取る。
 
@@ -123,6 +123,12 @@ body {
 | --- | --- | --- |
 | 400px | 16px・31px | 16px・16px |
 | 1280px | 249px・264px | 256px・256px |
+
+### スクロールバーそのものの幅を測ると、VRT では 0px になる
+
+最初は、`overflow: scroll` を付けた要素の `offsetWidth - clientWidth` でスクロールバーそのものの幅を測った。スクロールバーを描く普通の起動では 15px と測れて中央に揃ったが、Playwright の既定の起動（`--hide-scrollbars` 付き）では 0px と測られた。一方で `scrollbar-gutter: stable` の 15px はそのまま空くため、VRT の画像では中身が左に寄ったままだった（幅 1280px で左 249px・右 264px）。
+
+「画面の幅（`innerWidth`）から `html` の幅を引く」と、実際に空いた幅を測れる。幅 1280px で、`--hide-scrollbars` の有無どちらでも `innerWidth` が 1280、`html` が 1265 で 15px になり、スマートフォンの模擬ではどちらも 0px だった。なお、`document.documentElement.clientWidth` は空けた分を数えないことがある（前の節）ので使わない。
 
 ### `body` に負の margin を付けると、横にスクロールできてしまう
 
@@ -180,6 +186,7 @@ const watchScrollbarWidthScript = `(${watchScrollbarWidth.toString()})();`;
 </html>
 ```
 
+- `<head>` の CSS の `<link>` より後に書く（スクリプトは先に書かれた CSS の読み込みを待ってから動くので、`scrollbar-gutter` が効いた状態で測れる）。App Router では CSS の `<link>` が `<head>` の先頭に置かれ、レイアウトに書いた `<script>` はその後ろに出力された。
 - `Function.prototype.toString()` で関数のソースを文字列にするので、関数の中では外側の変数や import を使わない。`next build` の圧縮後のソースも、変数名が `a`・`b` に変わるだけで関数の中だけで完結していた。
 - スクリプトが `<html>` の `style` 属性を書き換えるので、ハイドレーションの不一致の警告を避けるため `<html>` に `suppressHydrationWarning` を付けた（付けない場合に警告が出るかは確かめていない）。
 - Vite の SPA のように、画面を JS で描く場合は、描画の前（`createRoot(...).render()` の前）に関数を呼べば間に合う。
