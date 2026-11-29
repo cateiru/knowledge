@@ -38,3 +38,28 @@ last: sql<number | null>`(
 - 値は DB の生の値で返る。`mode: "timestamp"` の列でも `Date` にはならないので、自分で変換する。
 - `(parent_id, created_at)` のインデックスがあれば、`max` はインデックスの末尾だけを読む（SQLite の min/max の最適化。`GROUP BY` で全件をまとめるより読む行が少ない、という理解で選んだ。行数は計測していない）。
 - 値が `NULL` のままになる失敗は、テストで「子がある親」「子がない親」の両方を並べると見つけられる。
+
+## 追記：列名を `sql.identifier` で書く（2026年11月）
+
+別のテーブルで同じ問題に当たったとき（親のお問い合わせごとに、最初のメッセージの本文を 1 つの列として読む）に確かめたこと。
+
+- 表名が省かれるのは `select` のフィールドの中だけで、同じ問い合わせの `where` の列は `"parents"."user_id"` のように表名付きで出力された（`toSQL()` で確認）。
+- 表の別名の代わりに、`sql.identifier` で列名を書いても表名を残せる。列名の文字列はエスケープされて埋め込まれる。
+
+```ts
+const child = (column: string) =>
+  sql`${children}.${sql.identifier(column)}`;
+
+db.select({
+  id: parents.id,
+  firstBody: sql<string>`(
+    SELECT substr(${child("body")}, 1, 200)
+    FROM ${children}
+    WHERE ${child("parent_id")} = ${parents}.${sql.identifier("id")}
+    ORDER BY ${child("created_at")}, ${children}.rowid
+    LIMIT 1
+  )`,
+}).from(parents);
+```
+
+- 列名を文字列で書くため、スキーマの列名を変えても型では気づけない。サブクエリの結果をテストで確かめておく（このときは、`NULL` が返るテストの失敗で気づいた）。
