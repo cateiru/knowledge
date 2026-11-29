@@ -31,6 +31,7 @@
 - [Workers で大きな zip を R2 へ少しずつ書き出す](cloudflare/workers-streaming-zip-to-r2.md)
 - [next dev（getPlatformProxy）では、同じ Worker の Workflow を呼べない](cloudflare/workflows-get-platform-proxy.md)
 - [postgres.js v4 を OpenNext と Hyperdrive で使うときは workerd 版をバンドルさせる](cloudflare/postgres-js-v4-hyperdrive-workerd.md)
+- [Workers Rate Limiting のバインディングで、短時間の大量のリクエストを止める](cloudflare/workers-rate-limiting.md)
 
 ## Claude Code
 
@@ -50,6 +51,7 @@
 - [Next.js と @opennextjs/cloudflare は一緒に上げる](nextjs/opennext-next-version-pairing.md)
 - [App Router で 404・500 のエラーページを作る](nextjs/error-pages.md)
 - [メンバー限定の画像を、招待された人にだけ招待のトークンで見せる](nextjs/invite-token-scoped-media.md)
+- [Server Action に 429 などのエラーを返したとき、クライアントに届くメッセージ](nextjs/server-action-error-response.md)
 
 ## Nivo
 
