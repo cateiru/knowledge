@@ -167,6 +167,26 @@ body {
 
 react-aria のダイアログを開くと `html` の `style` に `scrollbar-gutter: stable; overflow: hidden;` が足されるが、JS で入れた `--scrollbar-width` は残ったまま（`--scrollbar-width: 15px; scrollbar-gutter: stable; overflow: hidden;`）で、競合しなかった。
 
+### ダイアログを開いている間、スクロールバーの分の空きだけ暗くならない
+
+react-aria はダイアログを開くとスクロールバーを隠し、`scrollbar-gutter: stable` で空きだけを残す。この空きには `position: fixed` の覆いが届かない（覆いを `right` で空きの下まで広げても描かれない）ため、ダイアログを開いている間、画面の右端に 15px の白い帯が残った。
+
+空きに見えるのは `html` の背景色だった。`html` に `background-color: red` を付けると空きが赤くなったが、`background-image: linear-gradient(...)` を重ねても空きは白いままだった。そこで、覆いの色を背景色に重ねた透けない色のトークンを作り、ダイアログを開いている間だけ `html` の背景色にした。
+
+```css
+:root {
+  --color-backdrop: rgb(46 49 66 / 50%);
+  --color-backdrop-on-bg: color-mix(in srgb, rgb(46 49 66) 50%, var(--color-bg));
+}
+
+/* ダイアログの CSS Modules */
+:global(html):has(.overlay) {
+  background-color: var(--color-backdrop-on-bg);
+}
+```
+
+透ける色（`--color-backdrop`）は、`color-mix()` で背景色と混ぜても「背景色の上に重ねた色」にはならない（透明度ごと平均される）ので、透けない元の色と割合で書き直す。ダークテーマなど覆いの色が変わるテーマでも同じトークンを定義する。空きの色は覆いの色と ±1 の差でそろい、ダイアログを閉じると元の背景色に戻った。CSS Modules の `:global(html):has(.overlay)` は、Next.js（Turbopack）と Vite のどちらでも `html:has(.<ハッシュ付きのクラス>)` に変換された。
+
 ### Next.js では最初の描画の前に `<head>` で測る
 
 描画のあとに測ると、最初の描画では中身が左に寄り、測ったあとに右へ動いてしまう。App Router のルートレイアウトの `<head>` に、測る関数をそのまま `<script>` で書いた。
