@@ -33,6 +33,11 @@
 - [postgres.js v4 を OpenNext と Hyperdrive で使うときは workerd 版をバンドルさせる](cloudflare/postgres-js-v4-hyperdrive-workerd.md)
 - [Workers Rate Limiting のバインディングで、短時間の大量のリクエストを止める](cloudflare/workers-rate-limiting.md)
 
+## AWS
+
+- [S3 のライフサイクルで消す置き場は、タグではなくプレフィックスで指定する](aws/s3-lifecycle-prefix-instead-of-tags.md)
+- [CDK の assertions で、配列の一部の要素を部分一致で確かめる](aws/cdk-assertions-arraywith-objectlike.md)
+
 ## Claude Code
 
 - [Claude Code に作業の知識を毎回書き留めさせる](claude-code/knowledge-recording.md)
