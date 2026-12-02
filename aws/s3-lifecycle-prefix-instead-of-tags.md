@@ -48,6 +48,25 @@ aws s3api get-bucket-lifecycle-configuration --bucket <bucket> --output json
 - テンプレートではルール直下の `Prefix` だったものが、S3 からは `Filter.Prefix` として返ってきた。タグ条件のルールは `Filter.And` に `"Prefix": ""` と `Tags` が入った形で返ってきた。
 - 2026年12月時点では、オブジェクトが実際に消えることはまだ確かめていない。
 
+## 利用側のタグ付けのステップを消す
+
+バケット側のルールを反映したあと、利用側の CI（GitHub Actions）から次のものを消した。
+
+- reg-suit の実行・`aws s3 sync` のあとにある、`list-objects-v2` と `put-object-tagging` でタグを付けるステップ。
+- タグ付けのステップでだけ使っていた環境変数（バケット名など）。reg-suit はバケット名を `regconfig.json` から読むので、VRT のジョブではいらなくなった。`aws s3 sync` の宛先に使っているジョブでは残す。
+
+OIDC で AssumeRole するための `id-token: write` と認証のステップは、アップロードに要るので残す。`aws-actions/configure-aws-credentials` の `role-skip-session-tagging` は STS のセッションタグの設定で、オブジェクトのタグとは関係ない。
+
+置き場のプレフィックスを変えるとルールの対象から外れてしまうので、ワークフローのプレフィックスの定義に「変えるときはバケット側のルールも合わせる」とコメントを残した。
+
+消したあとの PR の CI で、アップロードされたオブジェクトにタグが付いていないことを確かめた。
+
+```sh
+aws s3api get-object-tagging --bucket <bucket> --key <prefix>/<コミット SHA>/index.html --output json
+```
+
+`"TagSet": []` が返れば、タグなしで置かれている（プレフィックスのルールで消える）。
+
 ## 注意
 
 - プレフィックスは単純な文字列の前方一致。`<project>/vrt` と書くと `<project>/vrt-admin/` にもマッチするので、末尾に `/` を付けて置き場を区切る。付ける前に、利用側の設定（reg-suit の `pathPrefix` や `aws s3 sync` の宛先）から、実際のキーが `<プレフィックス>/<コミット SHA>/...` になっていることを確かめた。
