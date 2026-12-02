@@ -127,6 +127,7 @@
 
 - [MCP のツールで「だれがいつ作成・編集したか」を返す](mcp/record-change-history-in-tools.md)
 - [MCP のツールの実装を、REST API と共用する](mcp/share-operations-with-rest-api.md)
+- [OAuth の同意画面で、クライアント名のなりすましを見分けられるよう redirect_uri を見せる](mcp/oauth-consent-redirect-uri-display.md)
 
 ## クローラー
 
