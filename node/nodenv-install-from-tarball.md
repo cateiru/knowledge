@@ -15,8 +15,11 @@ nodenv: version `<version>' is not installed (set by /path/to/project/.node-vers
 手元の `node-build` に、その版の定義があるかを見る。
 
 ```sh
-nodenv install --list | grep '^<major>\.'
+nodenv install --list-all | grep '^<major>\.'
 ```
+
+- `--list`（`-l`）は系列ごとに最新の版しか出さない。2026年12月に、`--list` で `26.` を探すと `26.13.1` しか出ず定義がないように見えたが、`--list-all`（`-L`）では `26.12.1` が出て、そのまま `nodenv install 26.12.1` で入れられた。古いパッチ版を探すときは `--list-all` を使う。
+- 定義のファイルは、パッケージで入れた node-build なら `/usr/share/node-build/<version>` にある。
 
 なければ、手元の版と AUR の版を比べる。
 
