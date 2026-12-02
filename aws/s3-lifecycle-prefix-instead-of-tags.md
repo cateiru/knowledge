@@ -39,7 +39,14 @@ new s3.Bucket(this, 'Bucket', {
 });
 ```
 
-`cdk synth` すると、ルールごとに `Prefix` と `ExpirationInDays` が出ることを確かめた。2026年12月時点ではデプロイ前で、実際に消えることはまだ確かめていない。
+`cdk synth` すると、ルールごとに `Prefix` と `ExpirationInDays` が出る。デプロイ後に、バケットに反映されたルールを読み取って確かめた。
+
+```sh
+aws s3api get-bucket-lifecycle-configuration --bucket <bucket> --output json
+```
+
+- テンプレートではルール直下の `Prefix` だったものが、S3 からは `Filter.Prefix` として返ってきた。タグ条件のルールは `Filter.And` に `"Prefix": ""` と `Tags` が入った形で返ってきた。
+- 2026年12月時点では、オブジェクトが実際に消えることはまだ確かめていない。
 
 ## 注意
 
