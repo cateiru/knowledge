@@ -127,6 +127,7 @@
 
 - [インライン SVG のアイコンの一部の色を、祖先の CSS 変数で差し替える](svg/recolor-icons-with-css-variables.md)
 - [数色で描かれた PNG のイラストを、マスクに分けて CSS 変数の色で塗る](svg/recolor-raster-illustration-with-masks.md)
+- [SVG のアイコンの候補を、大きさ・背景を変えて並べて比べる](svg/compare-icon-drafts-with-rsvg.md)
 
 ## MCP
 

@@ -68,6 +68,65 @@ console.log(y0, y1, [...bands].sort((a, b) => a - b));
 - 赤い画素の行を 50 画素ごとにまとめて出すと、同じ差分が繰り返し出ている（同じアイコンを色違いで並べた区画ごとに出る）のか、1 か所だけなのかが分かる。
 - 繰り返しなら、そのうち 1 区画を切り出して見れば足りる。
 
+### Node.js の依存もないときは、Python の標準ライブラリで読む
+
+2026年12月には、`pngjs` を手早く使えない場所で作業したため、Python の標準ライブラリ（`zlib`・`struct`）だけで PNG を読み、赤い画素の範囲を求めた。reg-suit の差分画像（8 ビット・RGBA、インターレースなし）で動いた。ほかの形式（パレット・16 ビット・インターレース）には対応していない。
+
+```python
+import struct, zlib
+
+def read_png(path):
+    data = open(path, "rb").read()
+    pos, idat = 8, b""
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        kind = data[pos + 4:pos + 8]
+        chunk = data[pos + 8:pos + 8 + length]
+        if kind == b"IHDR":
+            w, h, _, color_type = struct.unpack(">IIBB", chunk[:10])
+        elif kind == b"IDAT":
+            idat += chunk
+        pos += 12 + length
+    raw = zlib.decompress(idat)
+    bpp = 4 if color_type == 6 else 3
+    stride = w * bpp
+    rows, prev, i = [], bytearray(stride), 0
+    for _ in range(h):
+        f = raw[i]
+        cur = bytearray(raw[i + 1:i + 1 + stride])
+        i += 1 + stride
+        for x in range(stride):
+            a = cur[x - bpp] if x >= bpp else 0
+            b = prev[x]
+            c = prev[x - bpp] if x >= bpp else 0
+            if f == 1:
+                cur[x] = (cur[x] + a) & 255
+            elif f == 2:
+                cur[x] = (cur[x] + b) & 255
+            elif f == 3:
+                cur[x] = (cur[x] + ((a + b) >> 1)) & 255
+            elif f == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                cur[x] = (cur[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        rows.append(cur)
+        prev = cur
+    return w, bpp, rows
+
+w, bpp, rows = read_png("diff.png")
+red = [
+    (y, x // bpp)
+    for y, r in enumerate(rows)
+    for x in range(0, w * bpp, bpp)
+    if r[x] > 200 and r[x + 1] < 60 and r[x + 2] < 60
+]
+print("y", min(p[0] for p in red), max(p[0] for p in red),
+      "x", min(p[1] for p in red), max(p[1] for p in red))
+```
+
+- フィルター（行ごとの差分の符号化）を戻す処理を Python のループで書いているため遅い。1280×7600 画素の画像で数十秒かかった。
+- 範囲が分かったら、`actual/` の画像の同じ場所をブラウザーなどで切り出して見る。
+
 ## アプリのバージョンを表示している画面の差分
 
 フッターなどにアプリのバージョンを表示している画面は、バージョンを上げた PR では、その文字だけが差分になる。差分画像で赤いのがバージョンの文字だけなら、意図どおりと判断してよい。
