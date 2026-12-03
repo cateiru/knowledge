@@ -146,11 +146,14 @@ sudo chmod 700 /etc/ssl/private
 libkmod: ERROR: kmod_config_parse: /etc/modprobe.d/<file>.conf line 3: ignoring bad line starting with 'EOF'
 ```
 
-`/etc/modprobe.d/` の設定をヒアドキュメント (`cat <<EOF > ...`) で書いたときに、終わりの `EOF` までファイルに入ってしまっている。読めない行が無視されるだけで、ほかの行の設定は効いている。`cat -A <file>` で中身を確かめて、`EOF` の行を消す。
+`/etc/modprobe.d/` の設定をヒアドキュメント (`cat <<EOF > ...`) で書いたときに、終わりの `EOF` までファイルに入ってしまっている。読めない行が無視されるだけで、ほかの行の設定は効いている。`od -c <file>` で中身を確かめて、`EOF` の行を消す。
 
 ```sh
-sudo sed -i '/^EOF$/d' /etc/modprobe.d/<file>.conf
+sudo sed -i '/^[[:space:]]*EOF[[:space:]]*$/d' /etc/modprobe.d/<file>.conf
+modprobe -c 2>&1 | grep ERROR   # 何も出なければ直っている
 ```
+
+インデントしたままヒアドキュメントを書くと、`EOF` が終わりの印として認識されず、行頭の空白ごとファイルに入る。この場合、`sed -i '/^EOF$/d'` では行頭の空白のせいで一致せず、何も消えない (しかもエラーにならない)。kmod は行頭の空白を読み飛ばすので、エラーのメッセージには `starting with 'EOF'` とだけ出て、空白があることは分からない。`cat -A` でも空白は見分けにくいので、`od -c` で確かめると確実。
 
 ### `Possibly missing firmware for module: 'xhci_pci_renesas'`
 
