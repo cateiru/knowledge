@@ -11,6 +11,37 @@ yay -Syu           # AUR も含めて全部更新 (sudo なしで実行する)
 - `pacman -Sy <pkg>` のように、一覧だけ更新して一部だけ入れるのはやめる (partial upgrade)。Arch ではサポートされておらず、ライブラリの版の食い違いで壊れることがある。
 - 大きな更新の前に [Arch Linux のニュース](https://archlinux.org/news/) を見ておく。手作業が必要な更新は、ここで告知される。
 
+## 更新前の確認
+
+### 何が更新されるかを見る
+
+```sh
+checkupdates | wc -l                                   # 更新の件数
+checkupdates | grep -E '^(linux|mkinitcpio|systemd|glibc|mesa|pacman) '
+```
+
+- `checkupdates` は `pacman-contrib` に入っている。一時的なデータベースにパッケージ一覧を取ってくるので、システムのデータベースは更新されない。`pacman -Sy` で一覧だけ更新する (partial upgrade の原因になる) のとは違い、何度実行しても安全。
+- `linux` が含まれていれば、更新のあとで再起動が必要になる。
+
+### ニュースの手作業が自分の環境に当てはまるか確かめる
+
+ニュースに「manual intervention」と書かれていても、条件に当てはまらなければ何もしなくてよい。告知の条件を、設定ファイルで確かめる。
+
+例: 2026年9月の「mkinitcpio 42 以降では、TPM2 で LUKS を解錠している場合に手作業が必要」という告知は、`systemd` フックを使っていて、しかも LUKS を TPM2 で解錠している場合にだけ当てはまる (PCR の値が変わるので、TPM2 の登録をやり直す必要がある)。次のように確かめる。
+
+```sh
+pacman -Q mkinitcpio                       # すでに新しい版なら、告知の更新は済んでいる
+grep -E '^HOOKS' /etc/mkinitcpio.conf      # systemd フックを使っているか
+cat /etc/crypttab.initramfs /etc/crypttab  # TPM2 で解錠するデバイスがあるか
+lsblk -o NAME,TYPE,FSTYPE | grep -iE 'crypt|luks'
+```
+
+`HOOKS` が `udev` を使う構成で、LUKS のデバイスがなければ当てはまらない。
+
+## Claude Code から更新するとき
+
+Claude Code の Bash ツールからは、`sudo` のパスワードを入力できない (`sudo -n true` が「パスワードが必要です」で失敗する)。更新前の確認と更新後の確認は Claude Code に任せて、`sudo pacman -Syu` だけは別のターミナルで自分で実行する。
+
 ## 更新内容を確認するポイント
 
 - `linux` や NVIDIA ドライバが更新されたら、再起動が必要。
@@ -64,4 +95,96 @@ sudo pacman -Rns <pkg>
 uname -r
 nvidia-smi --query-gpu=name,driver_version --format=csv,noheader
 systemctl --failed
+systemctl --user --failed
+```
+
+### 今回の更新で出た警告とエラーだけを見る
+
+更新中の出力は流れてしまうので、`/var/log/pacman.log` から、最後の更新の開始以降だけを取り出して見る。
+
+```sh
+L=$(grep -n 'starting full system upgrade' /var/log/pacman.log | tail -1 | cut -d: -f1)
+tail -n +"$L" /var/log/pacman.log | grep -iE 'warning|error'
+```
+
+### pacnew がたまっていないか見る
+
+設定ファイルを自分で書き換えていると、パッケージ側の新しい設定ファイルは `.pacnew` として置かれ、そのままでは使われない。
+
+```sh
+find /etc \( -name '*.pacnew' -o -name '*.pacsave' \) -printf '%TY-%Tm-%Td  %p\n' | sort
+```
+
+`pacman-contrib` の `pacdiff` で、元のファイルとの差分を見ながら取り込むか消すかを決める。`-printf` で日付を出しておくと、ずっと放置しているものが分かる。
+
+### 失敗したサービスは、更新の前から失敗していたかを確かめる
+
+更新のあとに `systemctl --failed` で失敗しているものが見つかっても、更新が原因とは限らない。前のブートのログにも同じ失敗があれば、更新の前からの問題。
+
+```sh
+journalctl -b -1 -u <unit> --no-pager | grep -iE 'fail|error'            # 1つ前のブート
+journalctl --user -b -1 -u <unit> --no-pager | grep -iE 'fail|error'     # ユーザーのサービス
+```
+
+## 更新のあとによく見るメッセージ
+
+### `directory permissions differ on /etc/ssl/private/`
+
+```text
+warning: directory permissions differ on /etc/ssl/private/, filesystem: 755  package: 700
+```
+
+パッケージは `700` を想定しているのに、手元のディレクトリが `755` になっている。秘密鍵を置くディレクトリなので、パッケージに合わせる。
+
+```sh
+sudo chmod 700 /etc/ssl/private
+```
+
+### `kmod_config_parse: ... ignoring bad line starting with 'EOF'`
+
+```text
+libkmod: ERROR: kmod_config_parse: /etc/modprobe.d/<file>.conf line 3: ignoring bad line starting with 'EOF'
+```
+
+`/etc/modprobe.d/` の設定をヒアドキュメント (`cat <<EOF > ...`) で書いたときに、終わりの `EOF` までファイルに入ってしまっている。読めない行が無視されるだけで、ほかの行の設定は効いている。`cat -A <file>` で中身を確かめて、`EOF` の行を消す。
+
+```sh
+sudo sed -i '/^EOF$/d' /etc/modprobe.d/<file>.conf
+```
+
+### `Possibly missing firmware for module: 'xhci_pci_renesas'`
+
+initramfs を作るときに出る警告。Renesas の USB 3.0 コントローラーがなければ関係ないので、無視してよい (確かめたのは、警告が出ても起動に問題がなかったことだけ)。
+
+### `samba.service` が毎回失敗する
+
+```text
+Status: "daemon failed to start: Samba detected misconfigured 'server role' and exited. Check logs for details"
+```
+
+`samba.service` は Active Directory のドメインコントローラー用のデーモン (unit の説明は「Samba AD Daemon」)。ファイル共有だけなら `smb.service` を使うので、`samba.service` は要らない。両方を有効にしていると、`samba.service` が `smb.conf` の server role と合わずに、起動のたびに失敗する。
+
+```sh
+systemctl is-enabled smb.service samba.service
+sudo systemctl disable samba.service
+```
+
+### `xdg-desktop-portal-gtk` が `cannot open display` で失敗する
+
+```text
+xdg-desktop-portal-gtk[...]: cannot open display:
+xdg-desktop-portal-gtk.service: Failed with result 'start-limit-hit'.
+```
+
+ログインの直後、`DISPLAY` が systemd のユーザー環境に渡る前に起動されて、何度か失敗して諦めている。ブートによって出たり出なかったりするので、更新とは関係がない。デスクトップのセッションの開始時に `DISPLAY` を渡しておけば防げるはず (まだ試していない)。
+
+```sh
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
+```
+
+出てしまったあとは、デスクトップのセッションの中で起動し直せばよい。
+
+```sh
+systemctl --user reset-failed xdg-desktop-portal-gtk.service
+systemctl --user restart xdg-desktop-portal-gtk.service
 ```
