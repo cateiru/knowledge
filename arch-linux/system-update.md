@@ -179,15 +179,18 @@ xdg-desktop-portal-gtk[...]: cannot open display:
 xdg-desktop-portal-gtk.service: Failed with result 'start-limit-hit'.
 ```
 
-ログインの直後、`DISPLAY` が systemd のユーザー環境に渡る前に起動されて、何度か失敗して諦めている。ブートによって出たり出なかったりするので、更新とは関係がない。デスクトップのセッションの開始時に `DISPLAY` を渡しておけば防げるはず (まだ試していない)。
+再起動のあと、デスクトップにはログインせずに SSH だけで入っていると出る。画面はログイン画面 (greeter) のままで、ユーザーのデスクトップのセッションがないのに、D-Bus 経由で portal が呼ばれて GTK の実装が起動され、表示先がないので失敗している。更新とは関係がなく、害もない。デスクトップにログインしていないことは、次のように確かめられる。
 
 ```sh
-dbus-update-activation-environment --systemd DISPLAY XAUTHORITY
+loginctl list-sessions                         # Class が user のセッションが pts (SSH) だけで、greeter が残っている
+systemctl --user show-environment | grep -E '^(DISPLAY|WAYLAND_DISPLAY)='   # 何も出ない
 ```
 
-出てしまったあとは、デスクトップのセッションの中で起動し直せばよい。
+デスクトップにログインしてから必要になれば、起動し直せばよい。
 
 ```sh
 systemctl --user reset-failed xdg-desktop-portal-gtk.service
 systemctl --user restart xdg-desktop-portal-gtk.service
 ```
+
+最初は「ログイン直後に、`DISPLAY` が systemd のユーザー環境に渡る前に起動された競合」と見立てたが、違った。ログの `cannot open display` だけでは原因を決めず、まずデスクトップのセッションがあるかを `loginctl` で確かめる。
