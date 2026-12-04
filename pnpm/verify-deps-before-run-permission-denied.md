@@ -46,8 +46,40 @@ node node_modules/.pnpm/<pkg>@<version>_<peers>/node_modules/<pkg>/bin/<pkg>.js 
 
 wrangler の場合は `bin/wrangler.js` で、`--version` が lockfile と同じバージョンを返すことを確かめてから、本来のコマンド（`d1 migrations apply` など）を実行した。
 
+## 失敗した install で、ルートの node_modules からも依存が消える
+
+2026年12月に pnpm 12.25 で、サブパッケージのディレクトリで `pnpm vitest run` を実行したときにも同じエラーが出た。このときは、目的のテストは動いたものの、失敗した事前の install が途中までルートの `node_modules` を片付けていて、そのあとの `tsc --noEmit` が次のように失敗した。
+
+```text
+error TS2307: Cannot find module 'vitest' or its corresponding type declarations.
+```
+
+ルートの `node_modules` から、vitest や一部の依存のシンボリックリンクが消えていた。lockfile は変わっていなかった。上の「`.bin/wrangler` が無かった」も、同じように事前の install が消した可能性が高い（推測）。
+
 ## 根本的に直す
 
-所有者を戻せば、pnpm の事前の install も通るはず（今回は直していないので確かめていない）。sudo を使わずにコンテナが作ったファイルを消す・所有者を戻す方法は、[sudo を使わずに、コンテナが root で作ったファイルを消す](../docker/remove-root-owned-files.md) を参照。
+root 所有のディレクトリの所有者を一般ユーザーに戻してから、ホストで lockfile どおりに入れ直すと元に戻った（2026年12月に確かめた）。所有者は、ファイルを作ったコンテナの中で戻すと sudo が要らない。
+
+```sh
+docker exec <container> chown -R <uid>:<gid> /path/in/container/packages/<workspace>/node_modules
+pnpm install --frozen-lockfile --prefer-offline
+```
+
+- `find packages -maxdepth 3 -user root` で、root 所有のものがほかのサブパッケージに残っていないかを先に確かめる。残っていると、同じエラーで install がまた途中で止まると考えられる（今回は 2 つのサブパッケージの分をまとめて戻したので、確かめていない）。
+- `--frozen-lockfile` を付け、lockfile を書き換えずに入れ直す。
+
+sudo を使わずにコンテナが作ったファイルを消す方法は、[sudo を使わずに、コンテナが root で作ったファイルを消す](../docker/remove-root-owned-files.md) を参照。
+
+## 予防: 検査のコマンドは pnpm を通さずに呼ぶ
+
+コンテナが同じ `node_modules` に書き込む環境では、検査のコマンドを `pnpm exec` や `pnpm <script>` で呼ばず、`node_modules/.bin` から直接呼ぶと、事前の install が走らない。
+
+```sh
+node_modules/.bin/vitest run
+node_modules/.bin/tsc --noEmit
+node_modules/.bin/biome check .
+```
+
+サブパッケージのテストは、そのディレクトリに移ってからルートの `.bin` を呼ぶ（`cd packages/<workspace> && ../../node_modules/.bin/vitest run`）。
 
 警告にあるとおり `verifyDepsBeforeRun: false` にすれば事前の install は止まるが、今回は `.bin` にコマンドが無かったので、それだけでは実行できなかったと考えられる（試していない）。

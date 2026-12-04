@@ -101,11 +101,13 @@
 - [iOS のホーム画面アプリで、ヘッダーがぼやける](web/ios-pwa-header-blur.md)
 - [curl で取った画像が gzip のまま保存される](web/curl-gzip-content-encoding.md)
 - [ホーム画面への追加（PWA のインストール）を勧めるバナーを出す](web/pwa-install-banner.md)
+- [React Aria の Toast に、出るとき・消えるときのアニメーションを付ける](web/react-aria-toast-view-transitions.md)
 
 ## Playwright
 
 - [Playwright を更新したあとにヘッドレスシェルが見つからないときの対処](playwright/install-headless-shell.md)
 - [ハイドレーション前にスクリーンショットを撮ると、Next.js の「Issue」が出る](playwright/screenshot-before-hydration.md)
+- [Playwright で View Transition のアニメーションを確かめる](playwright/check-view-transition-animations.md)
 
 ## Vitest
 
