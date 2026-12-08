@@ -32,6 +32,8 @@
 - [next dev（getPlatformProxy）では、同じ Worker の Workflow を呼べない](cloudflare/workflows-get-platform-proxy.md)
 - [postgres.js v4 を OpenNext と Hyperdrive で使うときは workerd 版をバンドルさせる](cloudflare/postgres-js-v4-hyperdrive-workerd.md)
 - [Workers Rate Limiting のバインディングで、短時間の大量のリクエストを止める](cloudflare/workers-rate-limiting.md)
+- [Tail Worker で Workers のログを Mackerel のログ（OTLP）に送る](cloudflare/tail-worker-to-mackerel-otlp.md)
+- [Cloudflare Access で守った Worker で、操作した人を JWT から読む](cloudflare/access-jwt-in-worker.md)
 
 ## AWS
 
