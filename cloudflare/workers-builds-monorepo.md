@@ -96,6 +96,45 @@ cf builds logs get <ビルドの UUID>
 ブランチのトリガーの `external_script_id` は、Worker のタグではなくプレビューの ID になっている。
 ビルドの詳細（`cf builds get <ビルドの UUID>`）の `trigger` で確かめられる。
 
+## 新しい Worker に cf で Workers Builds をつなぐ
+
+ダッシュボードを使わず、Cloudflare CLI（`cf`）で、サブパッケージの Worker に本番のビルドだけをつないだ
+（2026年12月、cf 0.15.0）。
+
+`cf builds workers create` は Worker のタグ（`script_tag`）を求めるので、Worker がまだないときは、
+先に一度 `wrangler deploy` を手で実行して Worker を作る。タグは `cf workers get <Worker 名>` の `id`。
+リポジトリの情報（`repo_id`・`provider_account_id` など）は、同じリポジトリをつないだ既存の Worker の
+`cf builds workers get <タグ>` から写せる。
+
+**プレビューを使わない（`previews_enabled: false`）ときも、`previews_base_config` が必須。**
+本文に入れずに `--body` で送ると、`[12002] Invalid request body` としか返らず、原因がわからない。
+個々のオプションで指定すると `--previews-base-config-build-command is required` と出て、ここで気づけた。
+`production_settings` と同じ中身を入れておけばよい。`root_directory` は、オプションにはないが本文では渡せた。
+
+```sh
+PS='{"build_command":"pnpm install --frozen-lockfile","deploy_command":"pnpm run deploy","root_directory":"/packages/<name>","build_token_uuid":"<トークンの UUID>","path_includes":["packages/<name>/*","pnpm-lock.yaml","pnpm-workspace.yaml"],"path_excludes":[]}'
+cf builds workers create --body "{\"script_tag\":\"<タグ>\",\"git_repository\":{...},\"previews_enabled\":false,\"production_settings\":$PS,\"previews_base_config\":$PS}"
+```
+
+ビルドトークンの UUID は `cf builds tokens list` で探す。既存の Worker と同じものを使ってよい。
+
+作成直後は、指定していないのに `build_caching_enabled` が `true` になっていた。ほかの Worker と
+そろえるなら `cf builds workers update <タグ> --production-settings-build-caching-enabled false` で直す。
+
+Build variables（`SKIP_DEPENDENCY_INSTALL` など）は、作成のあとにトリガーに対して入れた。作成の本文に
+`environment_variables` を入れられるかは試していない（最初に入れたときは `previews_base_config` がなくて
+12002 になり、通ったときの本文には入れなかった）。
+
+```sh
+cf builds triggers list --external-script-id <タグ>      # トリガーの UUID
+cf builds triggers environment-variables upsert <トリガーの UUID> \
+  --body '{"SKIP_DEPENDENCY_INSTALL":{"value":"true","is_secret":false}}'
+```
+
+つないだあとは、`cf builds create <トリガーの UUID> --body '{"branch":"main"}'` で一度ビルドし、
+`cf builds get <ビルドの UUID>` の `build_outcome` が `success` になることを確かめた。手でデプロイしたあとに
+シークレットを設定していても、このビルドで出た版にシークレットは引き継がれていた。
+
 ## Worker Previews に必要な wrangler のバージョン
 
 Worker Previews には wrangler 4.135.0 以上が必要で、ビルドではプロジェクトの依存の wrangler が使われる。

@@ -33,6 +33,7 @@ export default {
 - 2026年10月から、protobuf だけでなく JSON（`http/json`）でも受け付ける。Workers では protobuf のライブラリを入れずに JSON で送れる。
 - Collector を経由せず、アプリから直接送ってもよい（公式は Collector を推奨）。
 - ログの検索画面では `service.namespace` と `service.name` の組でサービスを選ぶ。`service.name` が空だと表示されない。
+- Mackerel 側でサービスを事前に作る必要はなかった。`service.namespace`・`service.name` を付けたログを送ると、検索画面のサービスの選択肢に出てきた（2026年12月に確認）。ホストの監視で使う「サービス／ロール」とは別物で、ドキュメントにも事前に作る手順はない。
 - **キーと値で絞り込めるのは、ログの本文（body）が JSON の構造化ログのときだけ**。OTLP の属性（Resource Attributes・Log Record Attributes）は一覧で見えるが、絞り込みの条件にはできない。絞り込みたい項目は本文の JSON に入れる。
 - レベルの絞り込みは既定で ERROR と WARN だけ。INFO のログを探すときは INFO も選ぶ。
 - Free プランは月 1GB まで送れ、30 日保存される。
