@@ -35,6 +35,7 @@
 - [Tail Worker で Workers のログを Mackerel のログ（OTLP）に送る](cloudflare/tail-worker-to-mackerel-otlp.md)
 - [Cloudflare Access で守った Worker で、操作した人を JWT から読む](cloudflare/access-jwt-in-worker.md)
 - [既存の Cloudflare の構成を Terraform に取り込む（cloudflare provider v5）](cloudflare/terraform-import-existing.md)
+- [vinext のプロジェクトを wrangler から cf に移す](cloudflare/vinext-wrangler-to-cf.md)
 
 ## Terraform
 
@@ -95,6 +96,7 @@
 - [pnpm --filter で deploy スクリプトを動かすには run が必要](pnpm/filter-run-deploy.md)
 - [モノレポで共通の依存のバージョンを pnpm の catalogs でまとめる](pnpm/catalogs-shared-deps.md)
 - [pnpm exec の前の install が root 所有のファイルで失敗し、コマンドが見つからない](pnpm/verify-deps-before-run-permission-denied.md)
+- [pnpm の minimumReleaseAge に、公開直後のパッケージだけ例外を作る](pnpm/minimum-release-age-exclude.md)
 
 ## GitHub
 
