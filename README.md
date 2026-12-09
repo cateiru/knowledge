@@ -134,6 +134,7 @@
 - [操作の列をなくした表で、日本語の列が 1 文字ずつ折り返す](css/cjk-table-column-shrinks.md)
 - [角丸の基礎値のトークンを大きくするときに確かめること](css/raise-base-radius-token.md)
 - [スクロールバーの出し入れで横幅がずれるのを scrollbar-gutter で防ぐ](css/scrollbar-gutter-stable.md)
+- [説明を並べた定義リストを、列に分けた表にする](css/definition-list-to-table.md)
 
 ## SVG
 
