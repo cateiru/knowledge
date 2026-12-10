@@ -157,6 +157,7 @@
 - [スクロールバーの出し入れで横幅がずれるのを scrollbar-gutter で防ぐ](css/scrollbar-gutter-stable.md)
 - [説明を並べた定義リストを、列に分けた表にする](css/definition-list-to-table.md)
 - [fieldset の見出し（legend）をブラウザーのタブの形にする](css/fieldset-legend-browser-tab.md)
+- [ol の li に display: flex を付けると、番号が出なくなる](css/ordered-list-flex-hides-marker.md)
 
 ## SVG
 
@@ -173,6 +174,10 @@
 ## クローラー
 
 - [クロールした作品が、配信サイト側の ID の振り直しで重複登録される](crawler/duplicate-items-after-id-reissue.md)
+
+## 規約・法務
+
+- [個人で運営する無料の Web サービスの利用規約を書くときの注意点](legal/terms-of-service-japan.md)
 
 ## RAID
 
