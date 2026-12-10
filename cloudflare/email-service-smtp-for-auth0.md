@@ -1,7 +1,7 @@
 # Cloudflare Email Service の SMTP から Auth0 のメールを送る
 
 Auth0 のメール（メールアドレスの確認・パスワードの再設定・ログインのコードなど）を、Cloudflare Email Service（Email Sending、2026年12月時点でベータ）の SMTP から、自分のドメインの差出人で送る設定のメモ。
-設定は OpenTofu で書き、plan まで確かめた。**実際に Auth0 から送れるかは、まだ確かめていない**（下の「ポート」）。
+設定は OpenTofu で書き、plan まで確かめた。Cloudflare の SMTP が Auth0 の条件を満たすことは確かめたが、**実際に Auth0 から送れるかは、まだ確かめていない**（下の「ポート」）。
 
 ## SMTP の設定値
 
@@ -22,8 +22,27 @@ cf user tokens permission-groups list | jq -r '.[] | select(.name|test("Email Se
 
 ## ポート
 
-Auth0 の公式ドキュメント（カスタムの SMTP の設定）には、よく使うポートとして 25・587 しか書かれていない。465 が使えるとする記事は第三者のものしか見つからなかった。
-Auth0 の要件（LOGIN 認証・TLS 1.2 以上・公的な CA の証明書）は Cloudflare 側で満たしている。設定したら、ダッシュボードのテスト送信と、実際の登録・再設定・コードのメールで確かめる。
+Cloudflare は 465（暗黙の TLS）でしか受けない。587 ではつないだとたんに接続を切られ、25 は受信用（Email Routing）だった。
+
+Auth0 は 465 に対応している。Auth0 のドキュメント（<https://auth0.com/docs/customize/email/smtp-email-providers/configure-custom-external-smtp-email-provider>）は、587 を勧めつつ「プロバイダによっては古い 465 が要る」と書いている。
+Auth0 のコミュニティでは、Auth0 のサポートが障害の回避策として 587（STARTTLS）から 465（SSL）への切り替えを案内した事例もあった。
+
+なお、Web 検索の要約で「Auth0 の公式ドキュメントは 25・587 しか挙げていない」と出たことがあったが、ドキュメントの本文（`.md` を付けた URL で Markdown が取れる）を読むと 465 も書かれていた。要約をうのみにせず本文を確かめる。
+
+Auth0 が SMTP サーバーに求める条件は、Cloudflare の SMTP に `openssl s_client` でつないで（認証はせずに）確かめた。
+
+| Auth0 の条件 | Cloudflare の SMTP |
+| --- | --- |
+| LOGIN で認証できる | `EHLO` の応答が `AUTH PLAIN LOGIN` |
+| TLS 1.2 以上 | TLS 1.3 で接続した。`-tls1_2` で TLS 1.2 だけに絞っても接続できた |
+| 公的な CA の証明書 | `*.mx.cloudflare.net`（SSL.com の発行）で、検証に通った |
+
+```sh
+(printf 'EHLO probe.example\r\n'; sleep 3; printf 'QUIT\r\n') |
+  openssl s_client -connect smtp.mx.cloudflare.net:465 -servername smtp.mx.cloudflare.net -crlf -brief
+```
+
+設定したら、ダッシュボードのテスト送信と、実際の登録・再設定・コードのメールで確かめる。
 
 ## 送信ドメイン
 
