@@ -98,6 +98,11 @@ file is read-only.
 同じ設定・同じアカウントで、OpenTofu 1.13 の plan ではこの差分が出ず、取り込みだけ（`0 to change`）になった。
 移したあとは、もう一度 plan して差分の件数を確かめ直す。
 
+`check` ブロックの中にデータソースがあると、OpenTofu 1.13 では取り込みのあとで変更がなくても、plan が `No changes.` にならなかった。
+そのデータソースが毎回「apply のときに読む」（`will be read during apply`、`config will be reloaded to verify a check block`）と表示され、
+表示は `Plan: 0 to add, 0 to change, 0 to destroy.` になる。plan の時点でもデータソースは読まれていて（`Read complete`）、
+`check` の確認も働いている。「変更がないことを確かめる」手順を書くときは、`No changes.` ではなくこの表示を基準にする。
+
 ## CI で OpenTofu を入れる
 
 公式の `opentofu/setup-opentofu` の v2 には `checksums` の入力があり、自分で書いた SHA-256 で zip を照合できる（合わなければ展開の前に失敗する）。Terraform のときに `hashicorp/setup-terraform` を避けて zip を手で照合していたのと同じことが、アクションだけでできる。
