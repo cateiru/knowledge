@@ -2,6 +2,7 @@
 
 自前の Web アプリ（Next.js on Cloudflare Workers）のログインを、Cloudflare Access の SaaS OIDC アプリから Auth0 に切り替えたときのメモ（2026年12月）。
 Auth0 の設定は Auth0 CLI で作り、あとから OpenTofu に取り込んだ（[既存の Auth0 の設定を OpenTofu に取り込む](opentofu-import-existing-tenant.md)）。
+メールの文面と言語は [Auth0 の無料プランでのメールの文面・言語と、Custom Email Provider での確かめ方](free-plan-emails.md) を参照。
 
 ## 構成
 
