@@ -100,22 +100,23 @@ file is read-only.
 
 ## CI で OpenTofu を入れる
 
-`opentofu/setup-opentofu` を使わずに、公式の zip を取って SHA-256 で照合することもできる（Terraform のときと同じやり方）。
+公式の `opentofu/setup-opentofu` の v2 には `checksums` の入力があり、自分で書いた SHA-256 で zip を照合できる（合わなければ展開の前に失敗する）。Terraform のときに `hashicorp/setup-terraform` を避けて zip を手で照合していたのと同じことが、アクションだけでできる。
+`checksums` を渡さなくても、リリースの `SHA256SUMS` の値で照合する（取れなければ警告だけで続ける）。
 
 ```yaml
 env:
   TOFU_VERSION: "<version>"
   TOFU_SHA256: "<tofu_<version>_SHA256SUMS の linux_amd64.zip の値>"
 steps:
-  - name: Install OpenTofu
-    run: |
-      zip="tofu_${TOFU_VERSION}_linux_amd64.zip"
-      curl -sSfL -o "$RUNNER_TEMP/$zip" "https://github.com/opentofu/opentofu/releases/download/v${TOFU_VERSION}/${zip}"
-      echo "${TOFU_SHA256}  $RUNNER_TEMP/$zip" | sha256sum --check --strict
-      mkdir -p "$RUNNER_TEMP/tofu-bin"
-      unzip -q "$RUNNER_TEMP/$zip" tofu -d "$RUNNER_TEMP/tofu-bin"
-      echo "$RUNNER_TEMP/tofu-bin" >> "$GITHUB_PATH"
+  - uses: opentofu/setup-opentofu@<40 桁のコミットの SHA> # v<タグ>
+    with:
+      tofu_version: ${{ env.TOFU_VERSION }}
+      checksums: ${{ env.TOFU_SHA256 }}
+      tofu_wrapper: false
 ```
+
+- バージョンの一覧は GitHub の API ではなく `https://get.opentofu.org/tofu/api.json` から取るので、`github_token` を渡さなくても API の回数制限にかからない（v2.0.2 の実装で確認）
+- `tofu_wrapper` は既定で `true` で、`tofu` を出力を取り込むラッパーで包む。出力を後のステップで使わないなら `false` にする
 
 `SHA256SUMS` の署名（`.gpgsig`）は、OpenTofu の公開鍵（`https://get.opentofu.org/opentofu.asc`、フィンガープリント `E3E6 E43D 84CB 852E ADB0 051D 0C0A F313 E5FD 9F80`）で確かめられる。手元の鍵束を汚さないよう、一時的な `GNUPGHOME` を使う。
 
