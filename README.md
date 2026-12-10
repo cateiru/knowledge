@@ -120,6 +120,7 @@
 - [Playwright を更新したあとにヘッドレスシェルが見つからないときの対処](playwright/install-headless-shell.md)
 - [ハイドレーション前にスクリーンショットを撮ると、Next.js の「Issue」が出る](playwright/screenshot-before-hydration.md)
 - [Playwright で View Transition のアニメーションを確かめる](playwright/check-view-transition-animations.md)
+- [Playwright でスクリーンショットの画素の値を読む](playwright/read-screenshot-pixels.md)
 - [撮るたびに変わる値を、固定の値に置き換えてからスクリーンショットを撮る](playwright/replace-dynamic-values-before-screenshot.md)
 
 ## Vitest
@@ -138,6 +139,7 @@
 - [角丸の基礎値のトークンを大きくするときに確かめること](css/raise-base-radius-token.md)
 - [スクロールバーの出し入れで横幅がずれるのを scrollbar-gutter で防ぐ](css/scrollbar-gutter-stable.md)
 - [説明を並べた定義リストを、列に分けた表にする](css/definition-list-to-table.md)
+- [fieldset の見出し（legend）をブラウザーのタブの形にする](css/fieldset-legend-browser-tab.md)
 
 ## SVG
 
