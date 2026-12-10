@@ -178,6 +178,7 @@
 ## 規約・法務
 
 - [個人で運営する無料の Web サービスの利用規約を書くときの注意点](legal/terms-of-service-japan.md)
+- [個人で運営する無料の Web サービスのプライバシーポリシーを書くときの注意点](legal/privacy-policy-japan.md)
 
 ## RAID
 
