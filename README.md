@@ -88,7 +88,7 @@
 - [find の -path に角括弧を含むディレクトリ名を書くと、一致しない](shell/find-path-brackets.md)
 - [pkill -f が、自分を実行しているシェルまで止めてしまう](shell/pkill-matches-own-shell.md)
 - [zsh で、変数に入れたコマンドが「command not found」になる](shell/zsh-variable-command-no-word-splitting.md)
-- [zsh で、既存のファイルへのリダイレクトや cp の上書きが止まる](shell/zsh-noclobber-cp-interactive.md)
+- [zsh で、既存のファイルへのリダイレクトや cp・rm が止まる](shell/zsh-noclobber-cp-interactive.md)
 
 ## Docker
 
@@ -129,6 +129,7 @@
 - [ホーム画面への追加（PWA のインストール）を勧めるバナーを出す](web/pwa-install-banner.md)
 - [React Aria の Toast に、出るとき・消えるときのアニメーションを付ける](web/react-aria-toast-view-transitions.md)
 - [カレンダーアプリが購読する iCalendar のフィードを返す](web/icalendar-subscription-feed.md)
+- [ログイン後の戻り先の検証で、ドットセグメントから `//<ホスト>` が作られる](web/open-redirect-dot-segments.md)
 
 ## Playwright
 
