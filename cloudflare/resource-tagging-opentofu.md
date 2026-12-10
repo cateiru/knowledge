@@ -41,7 +41,7 @@ for name in sorted(p["resource_schemas"]):
 - キーに空白は使えない（Unicode の英数字と `_` `.` `-` だけ）。`managed by` ではなく `managed-by` にする。
 - GET は、存在しない `resource_id` を渡しても 200 で空のタグを返した。GET では `resource_id` の形式が正しいかを確かめられない。付けたあとに一覧の API で確かめる。
 - API トークンの権限は「Tag Write」「Tag Read」（アカウント）。権限グループの名前は `cf user tokens permission-groups list` で調べた。
-- Cloudflare CLI（`cf`）では `cf account-tags get`・`update`・`delete` で操作できる。
+- Cloudflare CLI（`cf`）では `cf tags account-resources get`・`update`・`delete` で操作できる。一覧は `cf tags resources list --tag <キー>=<値>`。2026年12月の初めには `cf account-tags get` などの名前だったが、同じ月のうちに使えなくなっていた（`Unknown commands`）。
 
 ## terraform_data と local-exec で付ける
 
@@ -105,7 +105,19 @@ resource "terraform_data" "resource_tags" {
 
 最初は `when = destroy` の `local-exec` で DELETE する案にしたが、やめた。作り直しは既定で「消す → 作る」の順なので、タグを変えるたびに DELETE → PUT になる。PUT が失敗すると、タグが空のまま残る。PUT はタグを丸ごと置き換えるので、作り直しの前に DELETE する必要もない。
 
-管理をやめるときは、`cf account-tags delete` で手でタグを外す。
+管理をやめるときは、`cf tags account-resources delete` で手でタグを外す。
+
+## リソースを消してもタグは残る
+
+2026年12月に、タグを付けた Access のアプリケーションを OpenTofu で削除した（リソースのブロックごと消して apply）。そのあとも、タグの付いたリソースの一覧（`cf tags resources list --tag managed-by=opentofu`）に、消したアプリケーションが前の名前のまま出続けた。Access のアプリケーションの一覧からは消えていた。
+
+リソースを消すときは、apply のあとに一覧を確かめ、残っていれば手で外す。
+
+```sh
+cf tags account-resources delete --resource-type access_application --resource-id <ID> --force
+```
+
+`--force` を付けないと「This permanently deletes the resource. Continue?」と聞かれ、対話のない環境では中止される。ただ、送るのはタグの API（`DELETE /accounts/<account_id>/tags?resource_type=...&resource_id=...`）だけで、リソースそのものは消えない。送る内容は `--dry-run` で確かめられる。
 
 ## この方法の弱点
 
