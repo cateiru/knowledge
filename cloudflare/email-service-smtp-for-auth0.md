@@ -61,6 +61,15 @@ resource "cloudflare_email_sending_subdomain" "main" {
 `preview_enabled`（ダッシュボードの「Email preview」）は、新しい送信ドメインでは最初から有効で、送ったメールの中身を約 7 日 Activity log に残す。
 ログインのコードやパスワードの再設定のリンクが入るので、認証のメールでは切った。
 
+ただし、作るときには `preview_enabled = false` が反映されなかった（Cloudflare のプロバイダ 5.29.0）。
+apply のあと、state には `false` と記録されたが、Cloudflare 側は `true` のままだった。
+もう一度 plan すると `preview_enabled = true -> false` の更新が出て、apply すると `false` になった。
+作ったあとは、2 回目の apply まで済ませてから、実際の値を確かめる。
+
+```sh
+cf email-sending subdomains list --zone <domain> | jq '.[] | {name, preview_enabled}'
+```
+
 ### DNS レコード
 
 送信ドメインにすると、Email Service が次の DNS レコードを作る（ダッシュボードの手順の説明より）。作られるレコードは、作る前に `preview` で読み取りだけで確かめられる。
