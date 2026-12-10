@@ -72,6 +72,8 @@ connection_rules = {
 ポリシーの `include` に `sensitive = true` の変数を使うと、取り込みの plan で `~ include = (sensitive value)` の更新が出る。plan に `The value is unchanged.` と出ていて、`terraform show -json` でも `before` と `after` は同じで、機密の印が付くだけ。
 apply すると同じ内容でポリシーを更新する。避けるには sensitive を外すしかないが、そうすると plan にメールアドレスが出るので、この差分は受け入れた。
 
+同じ設定を OpenTofu 1.13 に移して plan すると、この更新は出ず、取り込みだけになった（[Terraform で書いた設定を OpenTofu に移す](../terraform/migrate-to-opentofu.md)）。
+
 ## 非公開の値を state に入れない
 
 - 共有のポリシー・IdP を `data "cloudflare_zero_trust_access_policies"` などの一覧で引くと、ほかのプロジェクトのポリシーの対象（メールアドレス）や IdP の設定まで state に入る。ID を変数で直接渡す。

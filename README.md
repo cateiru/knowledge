@@ -38,9 +38,10 @@
 - [既存の Cloudflare の構成を Terraform に取り込む（cloudflare provider v5）](cloudflare/terraform-import-existing.md)
 - [vinext のプロジェクトを wrangler から cf に移す](cloudflare/vinext-wrangler-to-cf.md)
 
-## Terraform
+## Terraform・OpenTofu
 
 - [Terraform とプロバイダのバージョンを固定して、取得物をハッシュで照合する](terraform/pin-versions-supply-chain.md)
+- [Terraform で書いた設定を OpenTofu に移す（ロックファイルを引き継ぐ）](terraform/migrate-to-opentofu.md)
 
 ## AWS
 
@@ -78,6 +79,7 @@
 - [find の -path に角括弧を含むディレクトリ名を書くと、一致しない](shell/find-path-brackets.md)
 - [pkill -f が、自分を実行しているシェルまで止めてしまう](shell/pkill-matches-own-shell.md)
 - [zsh で、変数に入れたコマンドが「command not found」になる](shell/zsh-variable-command-no-word-splitting.md)
+- [zsh で、既存のファイルへのリダイレクトや cp の上書きが止まる](shell/zsh-noclobber-cp-interactive.md)
 
 ## Docker
 

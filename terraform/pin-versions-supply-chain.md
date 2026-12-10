@@ -126,3 +126,7 @@ Renovate の `config:recommended` は Terraform の CLI・プロバイダ・ロ�
 ## 手元の CLI
 
 ディストリビューションのパッケージで入れているなら、更新で上がらないよう固定する（Arch Linux なら `/etc/pacman.conf` の `IgnorePkg`）。`required_version` を `=` で固定していれば、上がってしまったときは Terraform が動かなくなるので気づける。
+
+## OpenTofu に移すとき
+
+この攻撃は OpenTofu の配布には関係しないので、CLI を OpenTofu に替えるのも手。プロバイダは同じ GitHub のリリースを使うため、ロックファイルのハッシュは引き継げる（[Terraform で書いた設定を OpenTofu に移す](migrate-to-opentofu.md)）。
