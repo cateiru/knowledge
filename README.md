@@ -101,6 +101,10 @@
 - [pnpm exec の前の install が root 所有のファイルで失敗し、コマンドが見つからない](pnpm/verify-deps-before-run-permission-denied.md)
 - [pnpm の minimumReleaseAge に、公開直後のパッケージだけ例外を作る](pnpm/minimum-release-age-exclude.md)
 
+## Renovate
+
+- [Renovate で Node.js の更新を止める](renovate/disable-node-updates.md)
+
 ## GitHub
 
 - [PR のレビューコメントに、スレッドの返信として答える](github/reply-to-review-comments.md)
