@@ -36,6 +36,7 @@
 - [Tail Worker で Workers のログを Mackerel のログ（OTLP）に送る](cloudflare/tail-worker-to-mackerel-otlp.md)
 - [Cloudflare Access で守った Worker で、操作した人を JWT から読む](cloudflare/access-jwt-in-worker.md)
 - [既存の Cloudflare の構成を Terraform に取り込む（cloudflare provider v5）](cloudflare/terraform-import-existing.md)
+- [Cloudflare の Resource Tagging のタグを OpenTofu で付ける](cloudflare/resource-tagging-opentofu.md)
 - [vinext のプロジェクトを wrangler から cf に移す](cloudflare/vinext-wrangler-to-cf.md)
 
 ## Terraform・OpenTofu
