@@ -1,6 +1,6 @@
 # fieldset の見出し（legend）をブラウザーのタブの形にする
 
-チェックボックスの並びなどを囲む `fieldset` の見出しを、Chrome のタブのように「上の角は角丸、下の両端は凹の角丸（裾）で本体の上端へ滑らかにつながる」形にする方法。コントラストを上げる設定のときだけ、タブと本体を 1 つの形として縁取る場合も扱う。
+チェックボックスの並びなどを囲む `fieldset` の見出しを、Chrome のタブのように「上の角は角丸、下の両端は凹の角丸（裾）で本体の上端へ滑らかにつながる」形にする方法。コントラストを上げる設定のときだけ、タブと本体を 1 つの形として縁取る場合も扱う。 フォルダーの見出しのように、タブの左端を本体の左端と直線でつなぐ形も扱う。
 
 以下は 2026年12月に Chromium（Playwright 1.65 のヘッドレスシェル）と Firefox 159 で確かめた内容。WebKit（Safari）では確かめていない。
 
@@ -156,6 +156,53 @@
 - 裾の擬似要素は、面の上端より上（裾の部分）から見出しの下端までを 1 枚で覆う。面の中に入ったタブの縁取り（左右と下の辺）と、タブの下にある面の上端の縁取りを、まとめて塗りつぶすためである。
 - タブの角と裾の丸みを、出る高さのちょうど半分にすると、上の角の丸みが終わったところから裾の丸みが始まり、縦の直線のない S 字でつながる。丸みのほうが大きいと、2 つの曲線が重なって形が崩れる。
 - 強制カラーでは `fieldset` が rendered legend を持たなくなるので、枠は見出しのところで途切れず、見出しは枠の内側に入る。
+
+## フォルダーの見出しの形にする（左端を直線でつなぐ）
+
+タブを面の左上に寄せ、タブの左端と面の左端を一続きの直線にする形（フォルダーの見出しの形）にもできる。裾は右だけになる。
+
+- 面は中身の `div` に描き、左上だけ角を丸めない（`border-radius: 0 16px 16px`）。タブの左上を面の角と同じ丸みにする。
+- `legend` は左の余白を 0 にし、右だけ「面の角の丸み＋裾の丸み」を空ける。見出しが長くても、裾が面の右上の角の丸みに掛からない。
+- 裾の擬似要素は、タブの下端の帯として「裾の丸み＋はみ出しの分」の高さだけにし、タブの下端の縁取りと、その下の面の上端の縁取りを塗りつぶす。
+
+```css
+.legend {
+  margin: 0 calc(var(--radius) + var(--tab-radius)) 0 0;
+  border-radius: var(--radius) var(--tab-radius) 0 0;
+  /* そのほかは上と同じ */
+}
+
+.legend::after {
+  /* --flare-* は上と同じ */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: calc(-1 * var(--tab-radius));
+  bottom: calc(-1 * var(--overlap));
+  height: calc(var(--tab-radius) + var(--overlap));
+  background-image:
+    radial-gradient(circle at 100% 0, transparent var(--flare-in), var(--outline) var(--flare-edge), var(--outline) var(--flare-line-end), transparent var(--flare-out)),
+    linear-gradient(var(--outline), var(--outline)), /* 左端の縁取り */
+    radial-gradient(circle at 100% 0, transparent var(--flare-in), var(--bg) var(--flare-edge)),
+    linear-gradient(var(--bg), var(--bg));
+  background-position: 100% 0, 0 0, 100% 0, 1px 0;
+  background-size: var(--flare-width) 100%, 1px 100%, var(--flare-width) 100%, calc(100% - var(--tab-radius) - 1px) 100%;
+  background-repeat: no-repeat;
+}
+
+.body {
+  border-radius: 0 var(--radius) var(--radius);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+```
+
+左端の縁取り（`1px` の `linear-gradient`）を帯にも描き、塗りはその内側から始めるのが要点である。
+
+- 塗りを帯の左端から始めると、タブと面の継ぎ目（帯の高さの分）だけ左端の縁取りが消える。
+- 帯を縁取りの幅だけ右へずらしても、1.25 倍・1.5 倍などの端数の倍率では、縁取りの線の半端な画素の上に塗りが掛かり、継ぎ目だけ線が薄くなる。
+- 帯にも同じ線を描くと、どの倍率でも左端の線の各行が同じ濃さになった（1〜3 倍で確かめた）。
 
 ## タブの縁取りを border で描くと、端数の倍率で線がはみ出す
 
