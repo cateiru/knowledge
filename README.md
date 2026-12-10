@@ -46,6 +46,7 @@
 - [Auth0 を Web アプリのログイン（OIDC の IdP）にする](auth0/oidc-idp-for-web-app.md)
 - [既存の Auth0 の設定を OpenTofu に取り込む](auth0/opentofu-import-existing-tenant.md)
 - [Auth0 の無料プランでのメールの文面・言語と、Custom Email Provider での確かめ方](auth0/free-plan-emails.md)
+- [Auth0 のログイン画面の見た目を、無料プランのままテーマで変える（OpenTofu）](auth0/universal-login-theme-opentofu.md)
 
 ## Terraform・OpenTofu
 
