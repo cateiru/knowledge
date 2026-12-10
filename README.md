@@ -68,7 +68,7 @@
 ## Next.js
 
 - [フォームを保存したあと、遷移先のページで確認のダイアログを出す](nextjs/confirm-dialog-after-submit.md)
-- [form action で保存すると react-aria のチェックボックスが元に戻る](nextjs/react-aria-checkbox-form-reset.md)
+- [form action で保存すると react-aria のチェックボックスや入力欄が元に戻る](nextjs/react-aria-checkbox-form-reset.md)
 - [RSC リクエストの `_rsc` 検証と CDN の Vary の関係](nextjs/rsc-cache-busting-and-cdn-vary.md)
 - [Server Action のあとに遷移しても、共有のレイアウトが描き直されない](nextjs/shared-layout-stale-after-replace.md)
 - [全ページの title を「ページ名 | サイト名」にそろえる](nextjs/page-title-template.md)
@@ -143,6 +143,7 @@
 ## Vitest
 
 - [開閉状態を localStorage に保存する部品を Vitest でテストする](vitest/localstorage-persisted-disclosure-test.md)
+- [`startTransition` の await のあとの表示が、送信中の表示より先に出てテストが落ちる](vitest/async-transition-pending-race.md)
 
 ## VRT
 

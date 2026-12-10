@@ -1,6 +1,8 @@
-# form action で保存すると react-aria のチェックボックスが元に戻る
+# form action で保存すると react-aria のチェックボックスや入力欄が元に戻る
 
 React 19 の `<form action={...}>` で保存したあと、react-aria の `Checkbox` が、ページを開いたときの状態に戻って見えることがある。保存自体は成功していて、再読み込みすると正しい状態が表示される。2026年11月に Next.js（App Router）と react-aria-components 1.22 で起き、ユニットテストと E2E で原因と直し方を確かめた。
+
+2026年12月には、`TextField`（`defaultValue` で初期値を渡す、制御していない入力欄）でも同じことが起きるのを確かめた（後述）。
 
 ## 原因
 
@@ -41,6 +43,25 @@ export function SettingsForm({ action }: Props) {
 
 - `onSubmit` だけにすると、JavaScript が読み込まれる前（ハイドレーション前）に送信したときは、ふつうの GET の送信になる。チェックボックスの状態をクライアントの state で持つフォームなら、もともと JavaScript がないと動かないので問題になりにくい。
 - 保存に成功したら別のページへ遷移するフォームでは、この症状は見えにくい。ただし入力エラーで同じページに戻ったときも reset は起きるので、同じようにチェックが戻る（こちらは未対応で、試していない）。
+
+## TextField でも起きる
+
+react-aria の `TextField` も `useFormReset` で `reset` イベントを受け、マウントしたときの値に戻す。名前を変えるフォームを `action` で送ると、保存に成功して見出しなどは新しい名前になるのに、入力欄だけが元の名前に戻る。ユニットテストで、修正前は入力欄の値が元の名前になり、`onSubmit` に変えると新しい名前のまま残ることを確かめた。
+
+`defaultValue` に新しい値を渡し直しても戻らない。`revalidatePath` でページを描き直すと `defaultValue` は新しい名前になるが、`useFormReset` が覚えているのはマウントしたときの値なので、reset ではそちらに戻る。
+
+## 追加のフォームでは reset を残してもよい
+
+1 つの部品で「追加」と「編集」を兼ねているときは、追加のときだけ `action` で送って reset を残し、編集のときは `onSubmit` で送ると扱いやすい。追加したあとは入力を初期の値に戻したほうが続けて追加しやすく、編集したあとは保存した値のまま見せたいため。
+
+```tsx
+<form
+  action={isNew ? formAction : undefined}
+  onSubmit={isNew ? undefined : handleEditSubmit}
+>
+```
+
+`action` に `undefined` を渡すと、ふつうの HTML の `action` 属性がない状態になる。`onSubmit` で `event.preventDefault()` を呼ぶので、編集のときにページが送信されることはない。
 
 ## E2E で確かめるときの注意
 
