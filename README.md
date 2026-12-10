@@ -39,6 +39,12 @@
 - [既存の Cloudflare の構成を Terraform に取り込む（cloudflare provider v5）](cloudflare/terraform-import-existing.md)
 - [Cloudflare の Resource Tagging のタグを OpenTofu で付ける](cloudflare/resource-tagging-opentofu.md)
 - [vinext のプロジェクトを wrangler から cf に移す](cloudflare/vinext-wrangler-to-cf.md)
+- [Cloudflare Email Service の SMTP から Auth0 のメールを送る](cloudflare/email-service-smtp-for-auth0.md)
+
+## Auth0
+
+- [Auth0 を Web アプリのログイン（OIDC の IdP）にする](auth0/oidc-idp-for-web-app.md)
+- [既存の Auth0 の設定を OpenTofu に取り込む](auth0/opentofu-import-existing-tenant.md)
 
 ## Terraform・OpenTofu
 

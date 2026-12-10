@@ -78,6 +78,27 @@ python3 -I /path/to/h1.py terraform-provider-<name>_<version>_*.zip
 
 8 つのプラットフォームの値がすべて、ロックファイル（OpenTofu が足したもの）と一致した。一致を確かめてから、足された行をコミットすると警告が消えた。
 
+Python を使わずに、OpenTofu に計算させることもできる。GitHub から落とした zip をファイルシステムのミラーの形に置き、空のディレクトリで `tofu providers lock -fs-mirror` を実行すると、その zip から計算した `h1:` だけのロックファイルができる（2026年12月、auth0/auth0 の 13 個の zip で、レジストリが返した `h1:` とすべて一致した）。
+
+```sh
+mkdir -p mirror/registry.opentofu.org/<owner>/<name>
+cp terraform-provider-<name>_<version>_*.zip mirror/registry.opentofu.org/<owner>/<name>/
+# required_providers だけを書いた main.tf を置いた、ロックファイルのないディレクトリで実行する
+tofu providers lock -fs-mirror=/path/to/mirror -platform=linux_amd64 -platform=darwin_arm64
+grep -o 'h1:[^"]*' .terraform.lock.hcl | sort > from-zips.txt
+grep -o 'h1:[^"]*' /path/to/repo/<dir>/.terraform.lock.hcl | sort > lock.txt
+comm -23 from-zips.txt lock.txt
+```
+
+`-platform` は、落とした zip のプラットフォームをすべて並べる。`comm -23` で何も出なければ、zip から計算した値がすべてロックファイルにある。
+
+署名の鍵も、別の経路で確かめられる。`tofu init` は `Installed <owner>/<name> v<version> (signed, key ID <key-id>)` と鍵の ID を出す。Terraform Registry の download の API が返す鍵の ID と比べると、同じだった。
+
+```sh
+curl -s https://registry.terraform.io/v1/providers/<owner>/<name>/<version>/download/linux/amd64 | jq -r '.signing_keys.gpg_public_keys[].key_id'
+curl -s https://registry.opentofu.org/v1/providers/<owner>/<name>/<version>/download/linux/amd64 | jq -r '.signing_keys.gpg_public_keys[].key_id'
+```
+
 ## Terraform の CLI を締め出す
 
 `required_version` は、OpenTofu では OpenTofu のバージョンとして比べられる。`~> 1.13` のような範囲にすると、Terraform 1.15 もこの条件を満たしてしまう。
