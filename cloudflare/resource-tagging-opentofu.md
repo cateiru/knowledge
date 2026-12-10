@@ -37,6 +37,7 @@ for name in sorted(p["resource_schemas"]):
 
 - `resource_type` は D1 が `d1_database`、R2 が `r2_bucket`、Access のアプリケーションが `access_application`。`resource_id` は D1 が UUID、Access のアプリケーションがその ID。R2 はほかの ID がないのでバケットの名前にした（ドキュメントには書かれていない）。
 - Access の再利用可能なポリシーは対象外。`access_application_policy` はゾーン単位の API で、アプリケーションに紐づくポリシー用。
+- Email Service（Email Sending）の送信ドメインも対象外（2026年12月の[対応するリソースの種類](https://developers.cloudflare.com/resource-tagging/reference/resource-types/)の一覧に、メールに関する種類がない）。送信ドメインの DNS レコードは `dns_record` として付けられるが、Email Service が作って持つもので OpenTofu では管理していないため、`managed-by` のタグは付けなかった。
 - キーに空白は使えない（Unicode の英数字と `_` `.` `-` だけ）。`managed by` ではなく `managed-by` にする。
 - GET は、存在しない `resource_id` を渡しても 200 で空のタグを返した。GET では `resource_id` の形式が正しいかを確かめられない。付けたあとに一覧の API で確かめる。
 - API トークンの権限は「Tag Write」「Tag Read」（アカウント）。権限グループの名前は `cf user tokens permission-groups list` で調べた。

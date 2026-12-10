@@ -51,6 +51,34 @@ cf workers secrets list --worker <Worker 名>   # 最新の版のシークレッ
 値を画面や会話のログに出したくないときは、`cf` の出力から値を取り出して JSON を作るところまでを
 スクリプトの中で済ませ、`umask 077` の一時ファイルに書いて `secret bulk` に渡し、すぐ消した。
 
+ファイルを省くと標準入力から読むので、一時ファイルも要らない。2026年12月には、別の CLI から値を読んで
+`jq` で JSON を作り、そのままパイプで渡した。
+
+```sh
+SECRET=$(<値を出すコマンド>) &&
+  jq -n --arg s "$SECRET" '{API_DOMAIN: "<domain>", API_CLIENT_SECRET: $s}' |
+  wrangler secret bulk
+unset SECRET
+```
+
+### wrangler で入れる前とあとの確かめ方
+
+2026年12月に `wrangler secret bulk` で入れたときは、次の順で確かめた。
+
+1. 入れる前に、本番に出ている版と、最後に upload された版が同じかを見る。`wrangler versions list --json` の
+   `annotations["workers/triggered_by"]` で、upload（`version_upload`）かシークレットの変更（`secret`）かも分かる
+2. 本番に出ている版の etag を控える
+3. 入れたあと、新しく本番に出た版の etag が、控えた etag と同じかを見る（コードは変わらず、シークレットだけが増える）
+
+```sh
+wrangler deployments status --json | jq '.versions'
+wrangler versions list --json | jq '.[-3:][] | {id, created: .metadata.created_on, trig: .annotations["workers/triggered_by"]}'
+wrangler versions view <version-id> --json | jq '.resources.script.etag'
+```
+
+このときは、Worker Previews にしたあとの Worker だったため、PR のブランチを何度 push しても本番の Worker に
+版は足されていなかった。プレビューを別にしていれば、この競合は起きにくいことの裏付けになる。
+
 ## 対策
 
 - シークレットを変えたら、デプロイされた version の etag を必ず確かめる。
