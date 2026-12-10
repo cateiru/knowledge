@@ -111,6 +111,20 @@ resource "auth0_email_provider" "this" {
 }
 ```
 
+この変数には既定値がないので、ほかのリソースだけを変えるときも、plan・apply のたびに値が要る。`-target` で対象を絞っても、渡さないと `Error: No value for required variable` で止まった。
+対象を絞らずに、ダミーの値で apply してはいけない。plan では `smtp_pass` がダミーへの変更として出たので、そのまま apply すると SMTP のパスワードが上書きされ、認証のメールが届かなくなる。
+
+毎回渡す手間を省くなら、Git の管理外の `terraform.tfvars` に書く。API トークンは作ったときにしか表示されないが、前回の apply の値は state に平文で入っているので、そこから書き写せる。
+
+```sh
+printf 'cloudflare_email_api_token = "%s"\n' \
+  "$(jq -r '.resources[] | select(.type=="auth0_email_provider") | .instances[0].attributes.credentials[0].smtp_pass' terraform.tfstate)" \
+  > terraform.tfvars
+chmod 600 terraform.tfvars
+```
+
+同じディレクトリの state にもともと平文で入っている値なので、ファイルを 1 つ足しても、漏れる危険はほとんど増えないと考えた。
+
 差出人に表示名を付けたいときは、メールのテンプレートの `from` に `表示名 <noreply@example.com>` の形で書く。パスワードレスの email 接続の差出人は、接続の `options.from` に書く。
 
 ## 送る順番
