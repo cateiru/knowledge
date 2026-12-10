@@ -99,6 +99,64 @@
 - `legend` に `z-index: 1` を付けて重ね合わせのまとまり（stacking context）を作ると、擬似要素の `z-index: -1` は `legend` の背景・`box-shadow` より上、見出しの文字より下に描かれる。そのため擬似要素が見出しの文字に重なっても文字は隠れない。
 - 右の `margin-inline` も同じだけ空け、見出しが長くて折り返しても右の裾が面の右上の角に掛からないようにする。
 
+## タブを少しだけ出し、見出しを面の中に入れる
+
+上の形では、タブが見出しの高さの分（1 行で約 30px）だけ面から上へ出る。タブを 12px ほどだけ出し、見出しの文字を面の中に入れたいときは、面の上端を「タブの上端から一定の位置」に置く必要がある。見出しの高さは文字の大きさや折り返しで変わるので、`.body` を負のマージンで引き上げる方法では合わせられない。
+
+そこで `fieldset` を 1 列の grid にし、面を `::before` で描いて、見出しの行と中身の行にまたがらせる。`legend` に `float` を付けると、`fieldset` の枠の上に載せる特別な配置（rendered legend）から外れ、普通の子要素として grid の行に置ける（grid の中では `float` そのものは効かない）。`fieldset` の最初の子の `legend` であることは変わらないので、グループの名前と `disabled` の働きはそのまま残る（Chromium と Firefox で、Playwright の `getByRole("group", { name })` と、`disabled` にした `fieldset` の中の入力欄が無効になることを確かめた）。
+
+```css
+.group {
+  --tab-rise: 12px;                      /* タブが面の上端から出る高さ */
+  --tab-radius: calc(var(--tab-rise) / 2); /* 上の角から裾まで途切れずにつなぐ */
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* 面。見出しの行の上端から --tab-rise だけ下げた位置から、中身の行の下端まで */
+.group::before {
+  content: "";
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  margin-top: var(--tab-rise);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+.legend {
+  float: inline-start;
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: start;
+  position: relative;
+  z-index: 1;
+  /* そのほかはタブの CSS と同じ */
+}
+
+.legend::after {
+  /* 裾の円の中心を、面の上端より裾の丸みの分だけ上に置き、見出しの下端まで覆う */
+  top: calc(var(--tab-rise) - var(--tab-radius));
+  bottom: calc(-1 * var(--overlap));
+  /* そのほか（背景の層）は上と同じ */
+}
+
+.body {
+  grid-row: 2;
+  grid-column: 1;
+  padding: 8px 16px 16px; /* 面は ::before が描くので、背景は持たない */
+}
+```
+
+- 裾の擬似要素は、面の上端より上（裾の部分）から見出しの下端までを 1 枚で覆う。面の中に入ったタブの縁取り（左右と下の辺）と、タブの下にある面の上端の縁取りを、まとめて塗りつぶすためである。
+- タブの角と裾の丸みを、出る高さのちょうど半分にすると、上の角の丸みが終わったところから裾の丸みが始まり、縦の直線のない S 字でつながる。丸みのほうが大きいと、2 つの曲線が重なって形が崩れる。
+- 強制カラーでは `fieldset` が rendered legend を持たなくなるので、枠は見出しのところで途切れず、見出しは枠の内側に入る。
+
 ## タブの縁取りを border で描くと、端数の倍率で線がはみ出す
 
 最初はタブの縁取りを `border: 1px solid ...; border-bottom: 0` で描き、左右の裾を別々の擬似要素にしていた。すると、画面の倍率が 1.5 倍・1.75 倍のときだけ、`legend` の下端の 1 行下（裾の外）に、左右の端から数 px の薄い横線が出た。等倍・2 倍・3 倍では出なかった。
