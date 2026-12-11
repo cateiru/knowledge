@@ -16,6 +16,7 @@
 - [Workers Builds で pnpm モノレポのサブパッケージの Worker をデプロイする](cloudflare/workers-builds-monorepo.md)
 - [D1 の batch でまとめて削除する処理を sql.js でテストする](cloudflare/d1-batch-delete-sqljs-test.md)
 - [外部キーのない参照先が論理削除される競合を、文の中の条件で防ぐ](cloudflare/d1-polymorphic-soft-delete-race.md)
+- [D1 の batch で、「まだ終えていないときだけ」状態を変えて書き込む](cloudflare/d1-batch-guarded-state-transition.md)
 - [D1 のマイグレーションを本番に手動で適用する](cloudflare/d1-remote-migrations.md)
 - [D1（SQLite）の JSON 列から、特定のキーだけを外す](cloudflare/d1-json-remove-key.md)
 - [ゾーンのキャッシュ状態をコマンドラインから集計する](cloudflare/cache-status-analytics.md)
