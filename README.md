@@ -13,6 +13,7 @@
 ## Cloudflare
 
 - [Cloudflare Worker Previews をプレビュー専用のリソースで使う](cloudflare/worker-previews.md)
+- [Astro の静的出力を、コードを持たない Worker で配信する](cloudflare/astro-static-site-on-workers.md)
 - [Workers Builds で pnpm モノレポのサブパッケージの Worker をデプロイする](cloudflare/workers-builds-monorepo.md)
 - [D1 の batch でまとめて削除する処理を sql.js でテストする](cloudflare/d1-batch-delete-sqljs-test.md)
 - [外部キーのない参照先が論理削除される競合を、文の中の条件で防ぐ](cloudflare/d1-polymorphic-soft-delete-race.md)
@@ -140,6 +141,7 @@
 
 - [Playwright を更新したあとにヘッドレスシェルが見つからないときの対処](playwright/install-headless-shell.md)
 - [ハイドレーション前にスクリーンショットを撮ると、Next.js の「Issue」が出る](playwright/screenshot-before-hydration.md)
+- [ページ全体のスクリーンショットに、遅延読み込みの画像を写す](playwright/lazy-images-full-page-screenshot.md)
 - [Playwright で View Transition のアニメーションを確かめる](playwright/check-view-transition-animations.md)
 - [Playwright でスクリーンショットの画素の値を読む](playwright/read-screenshot-pixels.md)
 - [撮るたびに変わる値を、固定の値に置き換えてからスクリーンショットを撮る](playwright/replace-dynamic-values-before-screenshot.md)
