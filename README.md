@@ -140,6 +140,7 @@
 - [Playwright で View Transition のアニメーションを確かめる](playwright/check-view-transition-animations.md)
 - [Playwright でスクリーンショットの画素の値を読む](playwright/read-screenshot-pixels.md)
 - [撮るたびに変わる値を、固定の値に置き換えてからスクリーンショットを撮る](playwright/replace-dynamic-values-before-screenshot.md)
+- [ページ全体のスクリーンショットで、mask がスクロールした分だけずれる](playwright/full-page-mask-shifts-after-scroll.md)
 
 ## Vitest
 
@@ -149,6 +150,7 @@
 ## VRT
 
 - [reg-suit の差分画像で、要素の高さが変わっただけかを見分ける](vrt/reg-suit-diff-layout-shift.md)
+- [react-aria のダイアログの中で blur() すると、フォーカスが戻って VRT が揺れる](vrt/react-aria-modal-blur-refocus.md)
 
 ## CSS
 
