@@ -143,6 +143,7 @@
 
 - [Playwright を更新したあとにヘッドレスシェルが見つからないときの対処](playwright/install-headless-shell.md)
 - [ハイドレーション前にスクリーンショットを撮ると、Next.js の「Issue」が出る](playwright/screenshot-before-hydration.md)
+- [ページを開いた直後にボタンを押すと、ハイドレーション前でダイアログが開かない](playwright/press-before-hydration.md)
 - [ページ全体のスクリーンショットに、遅延読み込みの画像を写す](playwright/lazy-images-full-page-screenshot.md)
 - [Playwright で View Transition のアニメーションを確かめる](playwright/check-view-transition-animations.md)
 - [Playwright でスクリーンショットの画素の値を読む](playwright/read-screenshot-pixels.md)
