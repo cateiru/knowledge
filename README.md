@@ -92,6 +92,7 @@
 - [pkill -f が、自分を実行しているシェルまで止めてしまう](shell/pkill-matches-own-shell.md)
 - [zsh で、変数に入れたコマンドが「command not found」になる](shell/zsh-variable-command-no-word-splitting.md)
 - [zsh で、既存のファイルへのリダイレクトや cp・rm が止まる](shell/zsh-noclobber-cp-interactive.md)
+- [zsh で grep の --include=*.tsx が「no matches found」になり、検索が空振りする](shell/zsh-grep-include-nomatch.md)
 
 ## Docker
 
