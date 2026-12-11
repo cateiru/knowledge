@@ -61,6 +61,17 @@ JavaScript を読み込まないので、`_headers` で次のように厳しく�
 
 構造化データ（JSON-LD）の `<script type="application/ld+json">` は実行されないので、`script-src 'none'` でも問題ない。
 
+### ゾーンの Web Analytics のビーコンが CSP に止められる
+
+ゾーンで Cloudflare Web Analytics の自動の差し込みが有効になっていると、同じゾーンの新しいホスト名で
+公開したこの LP にも、エッジでビーコン（`static.cloudflareinsights.com/beacon.min.js`）の `<script>` が
+差し込まれた。`script-src 'none'` で止められ、ブラウザのコンソールに CSP 違反のエラーが出る（2026年12月に確認）。
+
+- `curl` で取った HTML には差し込まれていなかった。`User-Agent` をブラウザのものにし、`Accept: text/html` を
+  付けると差し込まれた。公開後の確認は、ブラウザ（Playwright など）のコンソールも見る。
+- 解析が要るなら CSP でビーコンを許可する（スクリプトの読み込みと送信先の両方）。要らないなら、Web Analytics の
+  設定でそのホスト名を差し込みの対象から外す。どちらにするかは、プライバシーポリシーとの兼ね合いで決める。
+
 ## アカウント全体の Access と、新しい Worker のカスタムドメイン
 
 Workers & Pages の「Protect all Workers」を **All traffic** にしていると、既存・新規の Worker の本番の URL とプレビューの URL のどちらにも、Worker が動く前に Access がかかる。

@@ -135,6 +135,38 @@ cf builds triggers environment-variables upsert <トリガーの UUID> \
 `cf builds get <ビルドの UUID>` の `build_outcome` が `success` になることを確かめた。手でデプロイしたあとに
 シークレットを設定していても、このビルドで出た版にシークレットは引き継がれていた。
 
+### Worker Previews を有効にしてつなぐ
+
+2026年12月に、別のサブパッケージの Worker を、Worker Previews を有効にしてつないだ（cf 1.0.0）。
+手順は上と同じで、先に `wrangler deploy` で Worker を作り、`cf workers scripts search --name <Worker 名>` の
+`id` をタグとして使った。今回は `production_settings`・`previews_base_config` の両方に `environment_variables`
+（`{"SKIP_DEPENDENCY_INSTALL":{"value":"true","is_secret":false}}`）を入れて、作成の本文だけで通った。
+
+**本文に `"previews_enabled": true` を入れても、作成直後は `false` のままだった。** `previews_base_config` は
+保存されているので、`migrate-to-previews` で Previews に切り替えた。ダッシュボードの「Worker Previews への
+切り替え」と同じく、元に戻せない。
+
+```sh
+cf builds workers migrate-to-previews <タグ> --deploy-command "pnpm run preview" --dry-run
+cf builds workers migrate-to-previews <タグ> --deploy-command "pnpm run preview" --force
+cf builds workers get <タグ>   # previews_enabled が true になったか
+```
+
+### 手でビルドを起動すると、どのブランチでも本番にデプロイされる
+
+プレビューを確かめるつもりで `cf builds create <タグ> --branch <機能のブランチ>` を実行したら、本番の
+トリガー（本番の Deploy command の `pnpm run deploy`）でビルドされ、そのブランチの中身が本番に
+デプロイされた。ビルドの詳細の `trigger` を見ると、`branch_includes` が `main` の本番のトリガーだった。
+
+- プレビューは、本番以外のブランチへの git の push でしか作られない（push のたびにブランチごとのトリガーができる）。
+  プレビューを確かめたいときは、手でビルドを起動せず、ブランチに push する。
+- 誤って本番に出たときは、`wrangler deployments list` で前の版を確かめて `wrangler rollback` で戻す。
+
+```sh
+wrangler deployments list
+wrangler rollback <前の版の ID> --message "<戻す理由>" --yes
+```
+
 ## Worker Previews に必要な wrangler のバージョン
 
 Worker Previews には wrangler 4.135.0 以上が必要で、ビルドではプロジェクトの依存の wrangler が使われる。

@@ -126,6 +126,7 @@
 - [Codex の PR 自動レビューが終わったかを gh で判定する](github/codex-review-status.md)
 - [PR の変更検知で、version だけを上げた package.json を除く](github/ignore-version-only-package-json.md)
 - [完成した大きな PR を積み上げ PR に分割する](github/split-pr-into-stack.md)
+- [積み上げ PR（スタック）をマージする](github/merge-stacked-prs.md)
 
 ## Web
 
