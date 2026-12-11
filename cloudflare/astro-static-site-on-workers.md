@@ -72,6 +72,21 @@ JavaScript を読み込まないので、`_headers` で次のように厳しく�
 - 解析が要るなら CSP でビーコンを許可する（スクリプトの読み込みと送信先の両方）。要らないなら、Web Analytics の
   設定でそのホスト名を差し込みの対象から外す。どちらにするかは、プライバシーポリシーとの兼ね合いで決める。
 
+CSP を持たないほかのページ（同じゾーンのアプリ本体など）では、ビーコンが実際に送られている（`POST /cdn-cgi/rum` が 204）。
+プライバシーポリシーに「アクセス解析を使っていない」と書いているなら食い違うので、ゾーンの設定も確かめる。
+止めるときは、`cf` でサイトを無効にした。PUT なので、変えない項目（`lite` など）も指定しないと既定値に戻るおそれがある。
+反映には 30 秒ほどかかった。
+
+```sh
+cf rum site-info list   # サイトの site_tag と、ruleset の enabled・lite を確かめる
+cf rum site-info update <site_tag> --auto-install true --enabled false --lite <今の値> --zone-tag <ゾーンの ID> --dry-run
+cf rum site-info update <site_tag> --auto-install true --enabled false --lite <今の値> --zone-tag <ゾーンの ID>
+```
+
+Cloudflare のドキュメントによると、手でビーコンを埋め込んだときの送り先は `cloudflareinsights.com` になる
+（自動の差し込みのときは同じドメイン）。一部のページだけで使うなら、ゾーンの自動の差し込みは無効のままにして、
+そのページに手で埋め込むほうが、ほかのページに入る心配がない。
+
 ## アカウント全体の Access と、新しい Worker のカスタムドメイン
 
 Workers & Pages の「Protect all Workers」を **All traffic** にしていると、既存・新規の Worker の本番の URL とプレビューの URL のどちらにも、Worker が動く前に Access がかかる。
