@@ -82,6 +82,7 @@
 - [メンバー限定の画像を、招待された人にだけ招待のトークンで見せる](nextjs/invite-token-scoped-media.md)
 - [別のページから、フォームに初期値を入れた状態で開く](nextjs/prefill-form-from-url.md)
 - [Server Action に 429 などのエラーを返したとき、クライアントに届くメッセージ](nextjs/server-action-error-response.md)
+- [ログインが必要なアプリで、一部のページだけをクローラーに読ませる](nextjs/robots-sitemap-login-required-app.md)
 
 ## Nivo
 
