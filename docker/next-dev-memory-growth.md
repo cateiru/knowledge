@@ -56,6 +56,34 @@ docker inspect <container> --format '{{.Config.Cmd}} {{.HostConfig.Memory}}'
 
 `HostConfig.Memory` が `0` なら、メモリの上限がない。
 
+### htop に next-server が何行も出るのはスレッド
+
+htop は初期設定でスレッドも 1 行ずつ出すので、`next-server` が何行も並ぶ。スレッドは同じメモリを共有していて、どの行にも同じ RSS が出る。行の RSS を足しても使用量にはならない。スレッドの行を隠すには `H`（Shift+h）を押す。
+
+2026年12月に調べたときは、`next-server` の 1 プロセスに 19 のスレッドがあった。
+
+```sh
+for t in /proc/<pid>/task/*; do cat $t/comm; done | sort | uniq -c | sort -rn
+```
+
+| スレッド名 | 数 | 役割 |
+| --- | --- | --- |
+| `tokio-rt-worker` | 5 | Turbopack（Rust）の非同期ランタイム |
+| `libuv-worker` | 4 | Node.js のスレッドプール（ファイルの読み書きなど） |
+| `V8Worker` | 4 | V8 の GC やコンパイルを裏で動かすスレッド |
+| `WorkerThread` | 2 | Node.js の worker_threads |
+| `notify-rs inotify` | 1 | HMR のためのファイルの監視 |
+
+別のプロセスとして動いている子もある。どれも `next dev` の一部なので、止めるならコンテナごと止める。
+
+```sh
+ps -o pid,ppid,etime,rss,nlwp,args --ppid <pid>
+```
+
+- esbuild のサービス
+- workerd（Cloudflare のランタイム）
+- Turbopack の PostCSS の変換を受け持つ node（2 つ）
+
 ## 対処
 
 コンテナを再起動すると、メモリはすぐに戻る。
