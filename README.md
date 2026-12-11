@@ -172,6 +172,10 @@
 - [数色で描かれた PNG のイラストを、マスクに分けて CSS 変数の色で塗る](svg/recolor-raster-illustration-with-masks.md)
 - [SVG のアイコンの候補を、大きさ・背景を変えて並べて比べる](svg/compare-icon-drafts-with-rsvg.md)
 
+## Mermaid
+
+- [Mermaid の architecture-beta で崩れない構成図を書く](mermaid/architecture-beta-layout.md)
+
 ## MCP
 
 - [MCP のツールで「だれがいつ作成・編集したか」を返す](mcp/record-change-history-in-tools.md)
