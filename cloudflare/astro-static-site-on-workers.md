@@ -87,6 +87,32 @@ Cloudflare のドキュメントによると、手でビーコンを埋め込ん
 （自動の差し込みのときは同じドメイン）。一部のページだけで使うなら、ゾーンの自動の差し込みは無効のままにして、
 そのページに手で埋め込むほうが、ほかのページに入る心配がない。
 
+### SVG の属性は、インラインのスタイルの禁止にかからない
+
+アプリと共通の React の部品で、SVG のイラスト（`fill="#…"` の塗りと、`clip-path="url(#<id>)"` の切り抜き）を
+LP にも出した（2026年12月）。`fill`・`clip-path` は SVG のプレゼンテーション属性で、`style` 属性ではないため、
+`style-src` を `'self'` に絞った CSP でも止められない。書き出した HTML に `style` 属性がないことも確かめた。
+
+## React の useId で作る ID は、静的出力でもページの中で重ならない
+
+SVG の `clipPath` の ID を React の `useId` で作る部品を、`client:*` なしで LP に出した（2026年12月、
+Astro 7.4・@astrojs/react 7.1・React 19.3）。Astro はページの中の React の部品を 1 つずつ別に描くので、
+部品ごとに `useId` の数え方が最初からになり、別の部品と ID が重ならないかを確かめた。
+
+- @astrojs/react のレンダラー（`@astrojs/react-renderer` の `dist/server.js` の `renderToStaticMarkup`）は、
+  描くたびにページの中で数を増やした接頭辞を作り、React の `identifierPrefix` として渡している。
+- そのため、ヘッダー・フッターなどの別の部品と同じページに並べても、ID は重ならない。実際に書き出した HTML では
+  `id="_r4R_1_"` のように、描画ごとの接頭辞（ここでは `r4`）が入っていた。
+- 1 つの部品の中で `useId` を何回呼んでも、React の通常のとおり別の ID になる。
+
+ID が重なると、`url(#<id>)` はページの中で先に出てきた同じ ID の要素を指すため、別の部品の切り抜きを
+使ってしまうおそれがある（今回は重ならなかったので、実際には試していない）。ページを書き出したら、
+`id="…"` に重なりがないことを確かめるとよい。
+
+```sh
+grep -o 'id="[^"]*"' dist/<page>.html | sort | uniq -d   # 何も出なければ重なりはない
+```
+
 ## アカウント全体の Access と、新しい Worker のカスタムドメイン
 
 Workers & Pages の「Protect all Workers」を **All traffic** にしていると、既存・新規の Worker の本番の URL とプレビューの URL のどちらにも、Worker が動く前に Access がかかる。
