@@ -107,6 +107,71 @@ vinext のドキュメント（Deploy with Workers Builds）では、次のよ�
 本番の main がまだ wrangler のコマンドで動いているあいだに設定だけ先に変えると、main のデプロイが壊れる。
 移行の PR をマージするときに一緒に変える。PR のブランチの Workers Builds は古い設定で動くので、PR では失敗するのが正しい。
 
+### cf でビルドの設定を変える
+
+ダッシュボードを開かなくても、`cf builds workers` で設定を読み書きできた（2026年12月、`cf` 1.0.0）。
+
+- `cf builds workers get` / `edit` の引数は、Worker の名前ではなく **script tag**（32 桁の16進数）。
+  名前を渡すと、中身のない `APIError` だけが出る。tag は、その Worker のビルドを 1 つ `cf builds get <build-uuid>` で取り、
+  `trigger.external_script_id` を見ると分かる。
+- `cf builds list` は `--worker <script-tag>` で指定する。出力の 1 行目は `result_info: {...}` で、2 行目からが JSON の配列。
+  `jq` に渡すときは 1 行目を飛ばす（`sed '1d'`）。
+
+```sh
+pnpm exec cf builds workers get <script-tag>
+pnpm exec cf builds workers edit <script-tag> \
+  --production-settings-build-command "" \
+  --production-settings-deploy-command "pnpm run deploy:vinext" \
+  --dry-run
+```
+
+`--dry-run` を付けると、送る PATCH の本文が表示されるだけで何も変わらない。中身を確かめてから外して実行する。
+ビルドコマンドは `""` を渡すと空欄になった。
+
+PR をマージした直後に走った main のビルドは、古いコマンドのまま失敗している。設定を変えたあと、
+次のコマンドで main のビルドを新しい設定でやり直した。`cf builds retry` ではなく `create` を使うと、今の設定でビルドされる。
+
+```sh
+pnpm exec cf builds create <script-tag> --branch main
+pnpm exec cf builds get <build-uuid>   # status が stopped、build_outcome が success になるまで待つ
+```
+
+### 本番以外のブランチは、Worker Previews への切り替えが要る
+
+`vinext-cloudflare previews deploy` は、`isPreview` を付けてビルドしたあと、中で `cf previews deploy --prebuilt` を呼ぶ。
+つまり [Worker Previews](worker-previews.md) 用のコマンドで、以前から Workers Builds につないでいる Worker
+（本番以外のブランチが `wrangler versions upload` の旧方式のまま）では、そのままでは使えない。
+
+- **Worker Previews への切り替えは元に戻せない。**
+- 旧方式のまま wrangler を外すだけなら、`pnpm exec cf workers versions create --prebuilt`（ビルドコマンドは `pnpm run build:vinext`）が
+  `wrangler versions upload` の代わりになる。手元の `--dry-run` は通ったが、Workers Builds では試していない。
+
+切り替えは、ダッシュボードの「Set up Worker Previews」のほかに `cf` でもできた。`--deploy-command` を省くと、
+`wrangler versions upload` を `wrangler preview` に書き換えようとする（書き換えられないと 400）。
+
+```sh
+pnpm exec cf builds workers migrate-to-previews <script-tag> \
+  --deploy-command "pnpm exec vinext-cloudflare previews deploy" --dry-run
+pnpm exec cf builds workers migrate-to-previews <script-tag> \
+  --deploy-command "pnpm exec vinext-cloudflare previews deploy" --force   # 元に戻せない
+```
+
+切り替えると、旧トリガーのビルドコマンド（`pnpm run build:vinext`）が Previews Base に引き継がれる。
+`vinext-cloudflare previews deploy` は自分でビルドするので、空にしておく。
+
+```sh
+pnpm exec cf builds workers edit <script-tag> --previews-base-config-build-command ""
+```
+
+切り替えたあとに分かったこと。
+
+- 旧トリガーで失敗したビルドは `cf builds retry` できなくなった（中身のない `APIError`）。旧トリガーが消えるためと思われる。
+- Preview はブランチに push すると作られる。Preview を作るコマンドはなく、ビルドは `cf builds list` には出ない。
+  `cf builds previews list --worker <script-tag>` で Preview の ID を調べ、`cf builds previews list-builds <preview-id> --worker <script-tag>` で見る。
+- 確かめるために一時ブランチ（空コミット）を push したところ、Preview のビルドが成功した。
+  `cloudflare.config.ts` に Preview 用の設定は何も書いていない（バインディングは `ASSETS` だけ）が、それで動いた。
+- Preview は `auto_delete: true` で作られ、ブランチを消すと 30 秒ほどで Preview も消えた。
+
 Workers Builds のログは、ダッシュボードを開かなくても `cf builds logs` で読める。ビルドの UUID は、
 GitHub のチェックの詳細に出るダッシュボードの URL の末尾にある。ログは途中で切れるので、
 結果の `truncated` が `true` のあいだは `cursor` の値を `--cursor` に渡して続きを取る。
