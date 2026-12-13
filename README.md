@@ -109,6 +109,7 @@
 
 - [node-build の定義が古くて、nodenv で Node.js を入れられないとき](node/nodenv-install-from-tarball.md)
 - [Node.js の型ストリップで、拡張子なしで import し合う .ts を読む](node/register-hooks-extensionless-ts.md)
+- [Vite は、モノレポのルートの PostCSS の設定も読む](node/vite-postcss-config-workspace-root.md)
 
 ## pnpm
 
@@ -126,6 +127,7 @@
 - [PR のレビューコメントに、スレッドの返信として答える](github/reply-to-review-comments.md)
 - [Codex の PR 自動レビューが終わったかを gh で判定する](github/codex-review-status.md)
 - [PR の変更検知で、version だけを上げた package.json を除く](github/ignore-version-only-package-json.md)
+- [PR の変更ファイルで、ジョブを実行するかを決めるときの落とし穴](github/pr-changed-files-job-filter.md)
 - [完成した大きな PR を積み上げ PR に分割する](github/split-pr-into-stack.md)
 - [積み上げ PR（スタック）をマージする](github/merge-stacked-prs.md)
 
