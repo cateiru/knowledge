@@ -83,6 +83,7 @@
 - [別のページから、フォームに初期値を入れた状態で開く](nextjs/prefill-form-from-url.md)
 - [Server Action に 429 などのエラーを返したとき、クライアントに届くメッセージ](nextjs/server-action-error-response.md)
 - [ログインが必要なアプリで、一部のページだけをクローラーに読ませる](nextjs/robots-sitemap-login-required-app.md)
+- [next dev を起動すると、AGENTS.md に節が書き足される](nextjs/next-dev-agent-upgrade-agents-md.md)
 
 ## Nivo
 
@@ -173,6 +174,7 @@
 - [説明を並べた定義リストを、列に分けた表にする](css/definition-list-to-table.md)
 - [fieldset の見出し（legend）をブラウザーのタブの形にする](css/fieldset-legend-browser-tab.md)
 - [ol の li に display: flex を付けると、番号が出なくなる](css/ordered-list-flex-hides-marker.md)
+- [見出しだけのモーダルで、見出しの下に余白が残る](css/modal-title-only-spacing.md)
 
 ## SVG
 
