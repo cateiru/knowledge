@@ -138,3 +138,57 @@ cf bot-management get -z <zone>
 - `ai_bots_protection`：`disabled` なら AI のクローラーをブロックしていない
 - `is_robots_txt_managed`：`false` なら Cloudflare は robots.txt に AI 向けの行を足していない
 - `fight_mode`：Bot Fight Mode
+
+## クエリ付きの URL が「重複」と判定されたとき（canonical）
+
+robots.txt を入れた数日後（2026年12月）、Search Console から「重複しています。ユーザーにより、正規ページとして選択されていません」の通知が来た。
+
+### 判定された URL は、直さなくてよかった
+
+対象は `https://<host>/login?callbackUrl=/` の 1 件だけだった。未ログインで `/` を開くと、middleware が 307 でこの URL へリダイレクトする（curl で確かめた）。前回のクロールの日付は robots.txt を入れる前だったので、Google はトップをクロールしてここにたどり着いたとみられる。
+
+この判定は「Google が別の URL を正規ページに選び、この URL はインデックスしていない」という意味になる。ログイン画面は検索結果に出したくないページなので、意図どおりと判断して直さなかった。今は robots.txt の `Disallow: /` でクロールされないので、いずれレポートから外れるか、「robots.txt によりブロックされました」に移るはず（見込み。まだ確かめていない）。
+
+Google がどの URL を正規ページに選んだかは、Search Console の URL 検査でしかわからない。
+
+ログイン画面に `noindex` を付けることも考えたが、やめた。robots.txt でクロールさせないページの `noindex` は、Google に読まれないためである（Google のドキュメントの仕様。挙動は確かめていない）。
+
+### クロールさせるページには canonical を付ける
+
+robots.txt の `Allow: /terms` は前方一致なので、`/terms?callbackUrl=...` のようなクエリ付きの URL もクロールできる。今回のアプリでは、次のクエリ付きの URL がクエリなしの URL と同じ内容を返していた。
+
+- ログイン画面からのリンクの `/terms?callbackUrl=...`・`/privacy?callbackUrl=...`
+- ヘルプの手順の導線の `/help/<記事>?householdId=...`
+
+canonical がないと、これらも同じ「重複」の判定を受けうる。そこで、クロールさせるページだけに、クエリを除いたそのページの URL を canonical として付けた。
+
+Next.js の metadata では、`alternates.canonical` に `./` を渡すと、ページのパスで解決される。
+
+```ts
+export const metadata: Metadata = {
+  alternates: { canonical: "./" },
+};
+```
+
+ルートレイアウトの `metadataBase`（ここではアクセス先のドメイン）と組み合わさり、`<link rel="canonical" href="https://<host>/terms"/>` になる。dev サーバーでは、`/terms?callbackUrl=%2Fcats` を開くと `http://localhost:3000/terms` が出た。`./` で始まる値をページのパスで解決する処理は、`next/dist/lib/metadata/resolvers/resolve-url.js` の `resolveRelativeUrl` にある。
+
+注意する点は次のとおり。
+
+- レイアウトの metadata に書くと、その下のすべてのページ（動的なルートも）に付く。ヘルプは、子を返すだけの `app/help/layout.tsx` を足して付けた。metadata はキーごとの浅いマージなので、ページが自分で `alternates` を書くと、レイアウトの値は上書きされる。
+- `metadataBase` がないと、相対の URL は `http://localhost:<PORT>` を基準に解決される（同じファイルの `createLocalMetadataBase`）。固定の公開 URL を持たないアプリでは、ルートレイアウトの `generateMetadata` で、アクセス先のホストから `metadataBase` を作っておく。
+- ルートレイアウトに置いて全ページに付けることもできるが、クロールさせるページだけにした。ログインした画面のように、クエリで内容が変わるページに付けると、canonical の意味が実際と食い違うためである。また、Android の Chrome の共有は canonical の URL を使うとされている。そうなら、クエリが落ちた URL が共有されてしまう（未確認）。
+- robots.ts でクロールさせるページを足したら、sitemap.ts と canonical も合わせる。
+
+E2E では、未ログインのままクエリ付きの URL を開き、canonical を見て確かめた。
+
+```ts
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test("クエリを除いた URL を canonical にする", async ({ page, baseURL }) => {
+  await page.goto("/terms?callbackUrl=%2Fcats");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    new URL("/terms", baseURL).toString(),
+  );
+});
+```
