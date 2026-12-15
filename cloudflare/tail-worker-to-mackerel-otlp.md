@@ -101,6 +101,40 @@ const body = {
 
 リクエストのヘッダー（Cookie や Access の JWT）は送らない。URL もパスだけにしてクエリは送らない。Tail Worker に届く URL やヘッダーは、ID や秘密のように見える部分が Cloudflare に伏せられていることがある（`getUnredacted()` で元の値を取れる）。
 
+## 既存のアプリのエラーをつなぐとき
+
+あとから Next.js（OpenNext）のアプリにも同じ Tail Worker をつないだ（2026年12月）。`tail_consumers` を足すだけでは、`event` のない既存の `console.error("文言", error)` は届かず、失敗の要約しか送られない。次のように対応した。
+
+- エラーのログを出す共通の関数を作り、**送ってよい項目だけの構造化イベント**（決まった文言と例外の名前）と、**Workers Logs だけに残す詳細**（例外そのもの・ID）の 2 回に分けて console に出す。構造化イベントは引数が 1 つのものだけなので、引数を複数にした詳細は送られない。文言に ID や外から受け取った値を埋め込まない。
+- `console` を直接使うと lint（Biome の `noConsole`）のエラーにし、新しいエラーのログが届かないままになるのを防ぐ。
+- Next.js が捕まえた例外は `instrumentation.ts` の `onRequestError` で出す（[OpenNext の Worker で onRequestError を使う](../nextjs/opennext-on-request-error.md)）。
+
+### 失敗しても、失敗として届かないもの
+
+`wrangler dev` で確かめた。どちらも失敗の要約の条件（例外・異常な `outcome`・5xx）に当てはまらないので、自分で捕まえて構造化イベントを出してから投げ直す。
+
+- **Workflows**：ステップが再試行の末に失敗してインスタンスが終わっても、`TraceItem` は `outcome: "ok"`・`exceptions: []` で届いた（`entrypoint` は Workflow のクラス名）。`run()` の中で `try`・`catch` して出したログは届く。本番の Workflows で同じかどうかは確かめていない。
+- **MCP のツール**：MCP の TypeScript SDK は、ツールの中の例外を `isError` の結果にして HTTP 200 で返す。どこにもログが残らない。
+
+### URL のパスのトークンは自分でも伏せる
+
+Tail Worker に届く URL は Cloudflare が伏せているが、[条件](https://developers.cloudflare.com/workers/runtime-apis/handlers/tail/#tailrequest)は「16 進の数字が 32 文字以上」か「21 文字以上で、大文字・小文字・数字をそれぞれ 2 つ以上含む」。32 バイトの乱数を base64url にした 43 文字のトークンでも、数字が 1 つ以下になることがある（計算では約 0.6%）。パスのトークンだけで認証する URL（購読 URL・招待 URL など）があるときは、ここに頼らず Tail Worker でも伏せる。
+
+アプリのパスの言葉が小文字とハイフンだけなら、「16 文字以上で、大文字か数字を含む区切り」を伏せる規則で、ルートの一覧を持たずに済む。
+
+### ローカルで届くものを確かめる
+
+`wrangler dev` に設定を 2 つ渡すと、送る元と Tail Worker を一緒に動かせる。
+
+```sh
+wrangler dev -c wrangler.toml -c path/to/tail-worker/wrangler.jsonc --persist-to /path/to/tmp-state
+```
+
+- 起動時に Tail Worker が `[not connected]` と出ても、実際には届いた。
+- Tail Worker の `tail()` を、送信せずに変換した結果を `console.log` するものに一時的に差し替えると、送る中身をそのまま見られる。
+- 空の D1（`--persist-to` に新しいディレクトリ）を使うと、テーブルがなくて D1 のエラーが起きるので、失敗したときのログを確かめやすい。
+- 定期実行は `curl "http://localhost:<port>/cdn-cgi/handler/scheduled?cron=*/15+*+*+*+*"` で起動する。
+
 ## 送れなかったとき
 
 - 1 回の送信は `AbortSignal.timeout()` で打ち切る（5 秒にした）。
