@@ -154,6 +154,7 @@
 - [撮るたびに変わる値を、固定の値に置き換えてからスクリーンショットを撮る](playwright/replace-dynamic-values-before-screenshot.md)
 - [ページ全体のスクリーンショットで、mask がスクロールした分だけずれる](playwright/full-page-mask-shifts-after-scroll.md)
 - [リポジトリの Playwright の設定を変えずに、待ち時間だけ延ばして実行する](playwright/extend-config-timeout.md)
+- [スクリーンショットで要素を囲んだ outline が、横スクロールの並びの中で切れる](playwright/highlight-outline-clipped.md)
 
 ## Vitest
 
