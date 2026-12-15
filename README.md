@@ -160,6 +160,7 @@
 
 - [開閉状態を localStorage に保存する部品を Vitest でテストする](vitest/localstorage-persisted-disclosure-test.md)
 - [`startTransition` の await のあとの表示が、送信中の表示より先に出てテストが落ちる](vitest/async-transition-pending-race.md)
+- [大きな Uint8Array を toEqual で比べると、CI でときどきタイムアウトする](vitest/large-typed-array-to-equal-timeout.md)
 
 ## VRT
 
