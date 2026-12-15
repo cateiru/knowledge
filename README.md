@@ -153,6 +153,7 @@
 - [Playwright でスクリーンショットの画素の値を読む](playwright/read-screenshot-pixels.md)
 - [撮るたびに変わる値を、固定の値に置き換えてからスクリーンショットを撮る](playwright/replace-dynamic-values-before-screenshot.md)
 - [ページ全体のスクリーンショットで、mask がスクロールした分だけずれる](playwright/full-page-mask-shifts-after-scroll.md)
+- [リポジトリの Playwright の設定を変えずに、待ち時間だけ延ばして実行する](playwright/extend-config-timeout.md)
 
 ## Vitest
 
@@ -181,6 +182,7 @@
 - [インライン SVG のアイコンの一部の色を、祖先の CSS 変数で差し替える](svg/recolor-icons-with-css-variables.md)
 - [数色で描かれた PNG のイラストを、マスクに分けて CSS 変数の色で塗る](svg/recolor-raster-illustration-with-masks.md)
 - [SVG のアイコンの候補を、大きさ・背景を変えて並べて比べる](svg/compare-icon-drafts-with-rsvg.md)
+- [枠線の上に重ねた SVG の装飾を、枠線と段差なくつなげる](svg/decoration-joined-to-border.md)
 
 ## Mermaid
 
