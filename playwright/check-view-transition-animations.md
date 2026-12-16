@@ -53,6 +53,39 @@ console.log(JSON.stringify(animations));
 const context = await browser.newContext({ reducedMotion: "reduce" });
 ```
 
+## 決めた時点で止める
+
+`startViewTransition` を包み、`ready` のあとにすべてのアニメーションを `pause()` して `currentTime` を進めると、「100ms 後」「200ms 後」の様子を毎回同じ位置で撮れる。待ち時間に頼らないので、コマ送りの画像を並べて見比べるときに向いている。
+
+```js
+await page.addInitScript(() => {
+  const original = Document.prototype.startViewTransition;
+  Document.prototype.startViewTransition = function (...args) {
+    const transition = original.apply(this, args);
+    transition.ready.then(() => {
+      window.__animations = document
+        .getAnimations()
+        .filter((a) => a.effect?.pseudoElement?.startsWith("::view-transition"));
+      for (const a of window.__animations) a.pause();
+    });
+    return transition;
+  };
+});
+
+// リンクを押したあと
+await page.waitForFunction(() => window.__animations);
+for (const time of [0, 50, 100, 200, 300]) {
+  await page.evaluate((t) => {
+    for (const a of window.__animations) a.currentTime = t;
+  }, time);
+  await page.screenshot({ path: `/path/to/frame-${time}.png`, animations: "allow" });
+}
+// 終わらせないと、次の操作ができない
+await page.evaluate(() => {
+  for (const a of window.__animations) a.finish();
+});
+```
+
 ## 途中の様子を撮る
 
 遅くしたうえで、操作から少し待ってスクリーンショットを撮ると、途中の様子が写った。スクリーンショットには、View Transition の擬似要素で描かれた画像も写る。

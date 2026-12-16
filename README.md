@@ -85,6 +85,7 @@
 - [Server Action に 429 などのエラーを返したとき、クライアントに届くメッセージ](nextjs/server-action-error-response.md)
 - [ログインが必要なアプリで、一部のページだけをクローラーに読ませる](nextjs/robots-sitemap-login-required-app.md)
 - [next dev を起動すると、AGENTS.md に節が書き足される](nextjs/next-dev-agent-upgrade-agents-md.md)
+- [ページを移動するとき、一覧のアイコンを移った先の見出しまで動かす](nextjs/view-transition-shared-element.md)
 
 ## Nivo
 
