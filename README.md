@@ -133,6 +133,7 @@
 - [PR の変更ファイルで、ジョブを実行するかを決めるときの落とし穴](github/pr-changed-files-job-filter.md)
 - [コンフリクトしている PR では、pull_request の GitHub Actions が起動しない](github/conflicting-pr-skips-actions.md)
 - [完成した大きな PR を積み上げ PR に分割する](github/split-pr-into-stack.md)
+- [出してある PR の一部だけを、独立した別の PR に切り出す](github/extract-part-into-independent-pr.md)
 - [積み上げ PR（スタック）をマージする](github/merge-stacked-prs.md)
 
 ## Web
