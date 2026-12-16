@@ -67,6 +67,7 @@
 - [本番サーバーの Claude Code にデプロイを頼み、問題が出たら直して頼み直す](claude-code/delegate-deploy-to-server-session.md)
 - [Claude Code の Remote Control を、すべてのセッションで有効にする](claude-code/remote-control-always-on.md)
 - [codex プラグインの broker は、親が 1 でも孤児とは限らない](claude-code/codex-plugin-broker-not-orphan.md)
+- [実装の前に、Codex に設計を読み取り専用で見てもらう](claude-code/codex-exec-design-review.md)
 
 ## Next.js
 
