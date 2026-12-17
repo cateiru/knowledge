@@ -183,7 +183,7 @@
 - [fieldset の見出し（legend）をブラウザーのタブの形にする](css/fieldset-legend-browser-tab.md)
 - [ol の li に display: flex を付けると、番号が出なくなる](css/ordered-list-flex-hides-marker.md)
 - [見出しだけのモーダルで、見出しの下に余白が残る](css/modal-title-only-spacing.md)
-- [選んだ定型の内容がフォームに入ったことを、動きと印で知らせる](css/highlight-autofilled-fields.md)
+- [選んだ定型の内容がフォームに入ったことを、動きで知らせる](css/highlight-autofilled-fields.md)
 
 ## SVG
 
