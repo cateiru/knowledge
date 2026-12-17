@@ -35,3 +35,29 @@
 ## 測り方
 
 見た目では判断しにくいので、スクリーンショットの画素で測る。文字とアイコンのそれぞれの範囲で、濃い画素のいちばん上といちばん下を探し、その中央どうしを比べる。`getBoundingClientRect()` が返すのは行の箱なので、文字の見た目のずれはわからない。
+
+## translate で重なりの順が変わる
+
+`translate` や `transform` を付けた要素は、`z-index` を指定しなくても、位置を指定した要素（`position: absolute` など）と同じ層に描かれる。同じ層では、HTML で後ろにあるほうが手前に来る。
+
+見出しのボタンの `::after` を `position: absolute; inset: 0` で行全体に広げ、行のどこを押しても開閉できるようにしていたところ、行の右端のアイコンに `translate` を付けたらアイコンだけ押せなくなった。`::after` より手前に出て、クリックを受け止めていたためである。見た目は変わらないので、画像の比較では気づけない。
+
+押せる範囲の上に重なる飾りには、`pointer-events: none` を付けてクリックを後ろへ通す。
+
+```css
+.row {
+  position: relative;
+}
+
+.row button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.row .decoration {
+  pointer-events: none;
+}
+```
+
+テストでは、ボタンの要素を指定して押すと見出しの文字のあたりが押され、この不具合を見逃す。飾りのある座標を `page.mouse.click()` で押して確かめる。
