@@ -186,6 +186,7 @@
 - [見出しだけのモーダルで、見出しの下に余白が残る](css/modal-title-only-spacing.md)
 - [選んだ定型の内容がフォームに入ったことを、動きで知らせる](css/highlight-autofilled-fields.md)
 - [並びに足した要素を、高さを 0 から広げながら出す](css/expand-added-list-item.md)
+- [見出しの文字とアイコンの縦の中央をそろえる](css/align-icon-with-japanese-text.md)
 
 ## SVG
 
