@@ -144,6 +144,7 @@
 - [curl で取った画像が gzip のまま保存される](web/curl-gzip-content-encoding.md)
 - [ホーム画面への追加（PWA のインストール）を勧めるバナーを出す](web/pwa-install-banner.md)
 - [React Aria の Toast に、出るとき・消えるときのアニメーションを付ける](web/react-aria-toast-view-transitions.md)
+- [React Aria で、押せる中身を持つヘルプの吹き出しを作る](web/react-aria-help-toggletip.md)
 - [カレンダーアプリが購読する iCalendar のフィードを返す](web/icalendar-subscription-feed.md)
 - [ログイン後の戻り先の検証で、ドットセグメントから `//<ホスト>` が作られる](web/open-redirect-dot-segments.md)
 
@@ -184,6 +185,7 @@
 - [ol の li に display: flex を付けると、番号が出なくなる](css/ordered-list-flex-hides-marker.md)
 - [見出しだけのモーダルで、見出しの下に余白が残る](css/modal-title-only-spacing.md)
 - [選んだ定型の内容がフォームに入ったことを、動きで知らせる](css/highlight-autofilled-fields.md)
+- [並びに足した要素を、高さを 0 から広げながら出す](css/expand-added-list-item.md)
 
 ## SVG
 
