@@ -159,6 +159,7 @@
 - [ページ全体のスクリーンショットで、mask がスクロールした分だけずれる](playwright/full-page-mask-shifts-after-scroll.md)
 - [リポジトリの Playwright の設定を変えずに、待ち時間だけ延ばして実行する](playwright/extend-config-timeout.md)
 - [スクリーンショットで要素を囲んだ outline が、横スクロールの並びの中で切れる](playwright/highlight-outline-clipped.md)
+- [Playwright で CSS アニメーションをコマごとに確かめる](playwright/check-css-animation-frames.md)
 
 ## Vitest
 
@@ -182,6 +183,7 @@
 - [fieldset の見出し（legend）をブラウザーのタブの形にする](css/fieldset-legend-browser-tab.md)
 - [ol の li に display: flex を付けると、番号が出なくなる](css/ordered-list-flex-hides-marker.md)
 - [見出しだけのモーダルで、見出しの下に余白が残る](css/modal-title-only-spacing.md)
+- [選んだ定型の内容がフォームに入ったことを、動きと印で知らせる](css/highlight-autofilled-fields.md)
 
 ## SVG
 
