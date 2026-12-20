@@ -70,6 +70,18 @@ pnpm install --frozen-lockfile --prefer-offline
 
 sudo を使わずにコンテナが作ったファイルを消す方法は、[sudo を使わずに、コンテナが root で作ったファイルを消す](../docker/remove-root-owned-files.md) を参照。
 
+## 入れ直した後も tsc のエラーが消えないときは、古い増分キャッシュを疑う
+
+2026年12月に、依存を入れ直した後も `tsc --noEmit`（TypeScript 7.0）が「Could not find a declaration file for module 'react/jsx-runtime'」など 400 件以上のエラーを出し続けた。型定義のファイルは `node_modules` に戻っていた。
+
+`tsconfig.json` の `incremental: true` で作られる `tsconfig.tsbuildinfo` に、依存が欠けていたときの結果が残っていたのが原因だった。キャッシュを使わずに実行すると、エラーは 0 件になった。
+
+```sh
+node_modules/.bin/tsc --noEmit --incremental false
+```
+
+これで通るなら、`tsconfig.tsbuildinfo` を消して（または別の場所へ移して）`tsc` を実行し直すと、正しいキャッシュが作られる。
+
 ## 予防: 検査のコマンドは pnpm を通さずに呼ぶ
 
 コンテナが同じ `node_modules` に書き込む環境では、検査のコマンドを `pnpm exec` や `pnpm <script>` で呼ばず、`node_modules/.bin` から直接呼ぶと、事前の install が走らない。

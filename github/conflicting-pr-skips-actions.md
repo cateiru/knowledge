@@ -26,6 +26,8 @@ gh run list --branch <ブランチ> --limit 3
 gh api repos/<owner>/<repo>/commits/<sha>/check-suites --jq '.check_suites[] | "\(.app.slug) \(.status) \(.conclusion)"'
 ```
 
+PR を見張るスクリプトで「失敗したチェックがないか」だけを見ていると、起動していないことに気づけない。2026年12月に、ほかの PR が先にマージされてコンフリクトし、AI のレビューは通ったのに CI が一度も動いていない、という状態になった。完了とみなす前に、`mergeable` と、必要なジョブの名前が一覧にあることも確かめる。
+
 ## 対処
 
 ベースのブランチを PR のブランチにマージして（または rebase して）コンフリクトを解消し、push する。
