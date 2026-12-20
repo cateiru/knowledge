@@ -42,6 +42,7 @@
 - [Cloudflare の Resource Tagging のタグを OpenTofu で付ける](cloudflare/resource-tagging-opentofu.md)
 - [vinext のプロジェクトを wrangler から cf に移す](cloudflare/vinext-wrangler-to-cf.md)
 - [Cloudflare Email Service の SMTP から Auth0 のメールを送る](cloudflare/email-service-smtp-for-auth0.md)
+- [Workers の定期実行から、お知らせのメールを二重に送らずに送る](cloudflare/workers-send-email-digest.md)
 
 ## Auth0
 
