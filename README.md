@@ -21,6 +21,7 @@
 - [D1 のマイグレーションを本番に手動で適用する](cloudflare/d1-remote-migrations.md)
 - [D1（SQLite）の JSON 列から、特定のキーだけを外す](cloudflare/d1-json-remove-key.md)
 - [ゾーンのキャッシュ状態をコマンドラインから集計する](cloudflare/cache-status-analytics.md)
+- [Cloudflare Web Analytics が送る情報を確かめる](cloudflare/web-analytics-sent-data.md)
 - [D1 のバインドパラメーターの上限（100 個）を超えて 500 になる](cloudflare/d1-bound-parameter-limit.md)
 - [「日本時間の数字を UTC として保存した日時」と実際の UTC の日時を、1 つの順に並べる](cloudflare/d1-sort-naive-and-real-utc.md)
 - [ダッシュボードでシークレットを変えると、プレビューのコードが本番に出ることがある](cloudflare/secret-edit-deploys-latest-uploaded-version.md)
