@@ -39,4 +39,24 @@ node_modules/.bin/playwright test --config=/path/to/scratch/screenshots.config.t
 
 これで、途中で止まっていたスクリプトが最後まで通った（約 1 分）。
 
+## スクリーンショットの保存先も同じ方法で変えられる
+
+テストが自分で決めた場所（`process.cwd()` から見た `screenshots/` など）にスクリーンショットを書く場合、`--output` では変わらない。そのディレクトリがコンテナに作られて root 所有になっていると、手元からは書き込めず、`page.screenshot()` が `ENOENT: no such file or directory, open '...png'` で失敗した（権限のエラーではなく「見つからない」と出るため、原因が分かりにくい）。
+
+保存先をプロジェクトの `metadata` から読む作りなら、作業用の設定で `projects` の `metadata` だけを差し替えればよい。`webServer` も引き継ぐときは、コマンドがリポジトリで動くよう `cwd` を指定する。
+
+```ts
+export default defineConfig({
+  ...base,
+  testDir: "/path/to/repo/e2e",
+  projects: base.projects!.map((project) => ({
+    ...project,
+    metadata: { actualDir: "/path/to/scratch/screenshots" },
+  })),
+  webServer: { ...(base.webServer as object), cwd: "/path/to/repo" },
+});
+```
+
+読む側が `path.join(process.cwd(), dir)` で組み立てていると、絶対パスを渡してもリポジトリの中になる。その場合は、リポジトリからの相対パス（`../../path/to/scratch/...`）で渡す。
+
 関連: [Playwright を更新したあとにヘッドレスシェルが見つからないときの対処](install-headless-shell.md)
