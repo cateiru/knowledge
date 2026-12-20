@@ -150,6 +150,7 @@
 - [React Aria の Toast に、出るとき・消えるときのアニメーションを付ける](web/react-aria-toast-view-transitions.md)
 - [React Aria で、押せる中身を持つヘルプの吹き出しを作る](web/react-aria-help-toggletip.md)
 - [カレンダーアプリが購読する iCalendar のフィードを返す](web/icalendar-subscription-feed.md)
+- [メールの「配信停止」を、ログインなしのワンクリックに対応させる（List-Unsubscribe）](web/list-unsubscribe-one-click.md)
 - [ログイン後の戻り先の検証で、ドットセグメントから `//<ホスト>` が作られる](web/open-redirect-dot-segments.md)
 
 ## Playwright
