@@ -46,6 +46,7 @@
 - [vinext のプロジェクトを wrangler から cf に移す](cloudflare/vinext-wrangler-to-cf.md)
 - [Cloudflare Email Service の SMTP から Auth0 のメールを送る](cloudflare/email-service-smtp-for-auth0.md)
 - [Workers の定期実行から、お知らせのメールを二重に送らずに送る](cloudflare/workers-send-email-digest.md)
+- [React Email のテンプレートを Workers で HTML にして、Email Service で送る](cloudflare/react-email-on-workers.md)
 
 ## Auth0
 
@@ -177,6 +178,7 @@
 
 - [reg-suit の差分画像で、要素の高さが変わっただけかを見分ける](vrt/reg-suit-diff-layout-shift.md)
 - [react-aria のダイアログの中で blur() すると、フォーカスが戻って VRT が揺れる](vrt/react-aria-modal-blur-refocus.md)
+- [メールの HTML を Playwright の VRT で撮る](vrt/email-html-vrt.md)
 
 ## CSS
 
