@@ -8,6 +8,7 @@
 - [メモリを空ける（tmpfs の /tmp が RAM とスワップを使っていた）](arch-linux/memory-cleanup.md)
 - [pacman と yay でシステムを更新する](arch-linux/system-update.md)
 - [yay で AUR のパッケージを入れる (Google Chrome を例に)](arch-linux/install-aur-package.md)
+- [Mackerel の CLI (mkr) を入れる](arch-linux/install-mkr.md)
 - [パッケージ更新時のサプライチェーンの確認](arch-linux/supply-chain.md)
 
 ## Cloudflare
