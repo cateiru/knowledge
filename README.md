@@ -10,6 +10,7 @@
 - [yay で AUR のパッケージを入れる (Google Chrome を例に)](arch-linux/install-aur-package.md)
 - [Mackerel の CLI (mkr) を入れる](arch-linux/install-mkr.md)
 - [パッケージ更新時のサプライチェーンの確認](arch-linux/supply-chain.md)
+- [systemd で Android Emulator を止めると、netsimd の同時終了で終了時にクラッシュする](arch-linux/android-emulator-systemd-shutdown-crash.md)
 
 ## Cloudflare
 
