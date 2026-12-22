@@ -39,22 +39,56 @@ await capture(page, "calendar-feed-issued");
 
 ## 文字の置き換えが、ハイドレーションで元に戻る
 
-ページを開いてすぐ、日時の `dd` の `textContent` を書き換えて撮ると、元の日時のまま写ることがあった。ハイドレーションが終わる前に書き換えると、React が描き直して元に戻るためと考えている。
+ページを開いてすぐ、日時や経過日数の `textContent` を書き換えて撮ると、元の値のまま写ることがあった。ハイドレーションが終わる前に書き換えると、React が次のエラーを出し、ページをルートから描き直して元の値に戻すのが原因だった（React 19 で確認）。
 
-読み込みが落ち着くまで待ってから置き換え、置き換わったことを確かめてから撮るようにした。
-
-```ts
-await page.waitForLoadState("networkidle");
-const dates = page.locator('[class*="details"] dd');
-await dates.evaluateAll((elements) =>
-  elements.forEach((element) => {
-    element.textContent = "2026-12-04 12:00";
-  }),
-);
-await expect(dates).toHaveText(["2026-12-04 12:00", "2026-12-04 12:00"]);
+```text
+Hydration failed because the server rendered text didn't match the client.
 ```
 
-`networkidle` は Playwright のドキュメントでは推奨されていないので、ハイドレーションを確かめる別の手がかり（クライアントで描くボタンが操作できるようになる、など）があればそちらを待つ方がよい。今回は `toHaveText` で置き換わったことを確かめているので、戻った場合はそこで気づける。
+描き直すと、`<head>` のスクリプトが `<html>` の `style` に入れた CSS 変数なども消える。その値を使ってレイアウトしていると、値だけでなく本文の位置もずれる。「文字が戻る」と「横にずれる」が同時に起きたら、この描き直しを疑う。
+
+### 文字は書き換えず、CSS で見せる
+
+元の文字を DOM に残したまま隠し、擬似要素で固定の文字を出すと、ハイドレーションの前でも後でも同じ画像になる。待つ必要もない。
+
+```ts
+export async function showFixedText(locator: Locator, text: string) {
+  await locator.evaluate((element, fixedText) => {
+    const { fontSize } = getComputedStyle(element);
+    element.setAttribute("data-fixed-text", fixedText);
+    const selector = `[data-fixed-text="${CSS.escape(fixedText)}"]`;
+    const style = document.createElement("style");
+    style.textContent = `
+      ${selector} { font-size: 0 !important; }
+      ${selector}::before { content: attr(data-fixed-text); font-size: ${fontSize}; }
+    `;
+    document.head.appendChild(style);
+  }, text);
+}
+```
+
+- 文字だけを持つ要素に使う。同じ要素に 2 回使うと、2 回目は文字の大きさを 0 と読んでしまう。
+- 足した属性について、開発モードの React が「属性が一致しない」とコンソールに警告を出すが、描き直しは起きない。
+- 試したページでは、ハイドレーション後に `textContent` を書き換えた画像と 1 バイトも違わず、基準画像の更新は要らなかった。
+
+### うまくいかない・勧めない方法
+
+- 書き換えた直後に `toHaveText` で確かめる：元に戻る前に通ってしまう。
+- `waitForLoadState("networkidle")` を待つ：通信が静かになったことしか分からず、ハイドレーションが終わった保証にならない。
+- 要素に React の内部のキー（`__reactFiber$...`）が付くのを待つ：キーは描画の途中で付くため、確定したとは限らない。React の内部にも依存する。
+- サーバーの時計だけを固定する：DB の時計（SQLite の `unixepoch()` など）やブラウザの時計とずれ、期限の判定などに影響するおそれがある（検討だけで、試していない）。
+
+### 再現のしかた
+
+手元では速くて再現しにくい。JavaScript の応答を遅らせても、`page.goto` が `load` まで待つので再現しなかった。CPU を絞ると再現した。
+
+```ts
+page.on("pageerror", (error) => console.log(error.message));
+const cdp = await page.context().newCDPSession(page);
+await cdp.send("Emulation.setCPUThrottlingRate", { rate: 20 });
+```
+
+書き換えてから数秒待って撮り、直す前と後の画像のハッシュを比べると、直ったことを確かめられる。
 
 ## そのほか
 
