@@ -96,6 +96,7 @@
 - [next dev を起動すると、AGENTS.md に節が書き足される](nextjs/next-dev-agent-upgrade-agents-md.md)
 - [ページを移動するとき、一覧のアイコンを移った先の見出しまで動かす](nextjs/view-transition-shared-element.md)
 - [削除ボタンを詳細ページから編集ページへ移すときに確かめること](nextjs/move-delete-button-to-edit-page.md)
+- [ホームのページをなくして、一覧をトップにするときに確かめること](nextjs/remove-home-page.md)
 
 ## Nivo
 
@@ -165,6 +166,7 @@
 - [ページを開いた直後にボタンを押すと、ハイドレーション前でダイアログが開かない](playwright/press-before-hydration.md)
 - [ページ全体のスクリーンショットに、遅延読み込みの画像を写す](playwright/lazy-images-full-page-screenshot.md)
 - [Playwright で View Transition のアニメーションを確かめる](playwright/check-view-transition-animations.md)
+- [View Transition の途中で撮ると、ページの中身がモーダルの上に重なって写る](playwright/wait-view-transition-before-screenshot.md)
 - [Playwright でスクリーンショットの画素の値を読む](playwright/read-screenshot-pixels.md)
 - [撮るたびに変わる値を、固定の値に置き換えてからスクリーンショットを撮る](playwright/replace-dynamic-values-before-screenshot.md)
 - [ページ全体のスクリーンショットで、mask がスクロールした分だけずれる](playwright/full-page-mask-shifts-after-scroll.md)
