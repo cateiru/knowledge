@@ -49,6 +49,8 @@
 - [Cloudflare Email Service の SMTP から Auth0 のメールを送る](cloudflare/email-service-smtp-for-auth0.md)
 - [Workers の定期実行から、お知らせのメールを二重に送らずに送る](cloudflare/workers-send-email-digest.md)
 - [React Email のテンプレートを Workers で HTML にして、Email Service で送る](cloudflare/react-email-on-workers.md)
+- [Cloudflare Containers の Go サーバーから D1 を使う](cloudflare/containers-go-d1-gateway.md)
+- [D1 を使う Go の DB ライブラリを選ぶ（ent・sqlc・bun）](cloudflare/go-sql-library-for-d1.md)
 
 ## Auth0
 
