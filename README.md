@@ -51,6 +51,7 @@
 - [React Email のテンプレートを Workers で HTML にして、Email Service で送る](cloudflare/react-email-on-workers.md)
 - [Cloudflare Containers の Go サーバーから D1 を使う](cloudflare/containers-go-d1-gateway.md)
 - [D1 を使う Go の DB ライブラリを選ぶ（ent・sqlc・bun）](cloudflare/go-sql-library-for-d1.md)
+- [今ある TypeScript のアプリに、GraphQL Yoga と Pothos で GraphQL を足す](cloudflare/graphql-yoga-pothos-existing-app.md)
 
 ## Auth0
 
@@ -126,6 +127,10 @@
 - [node-build の定義が古くて、nodenv で Node.js を入れられないとき](node/nodenv-install-from-tarball.md)
 - [Node.js の型ストリップで、拡張子なしで import し合う .ts を読む](node/register-hooks-extensionless-ts.md)
 - [Vite は、モノレポのルートの PostCSS の設定も読む](node/vite-postcss-config-workspace-root.md)
+
+## Go
+
+- [Go で、cgo を使わずに写真のサムネイルを作る（JPEG・HEIC の速さとメモリ）](go/image-thumbnail-without-cgo.md)
 
 ## pnpm
 
