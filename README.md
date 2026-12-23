@@ -153,6 +153,7 @@
 - [完成した大きな PR を積み上げ PR に分割する](github/split-pr-into-stack.md)
 - [出してある PR の一部だけを、独立した別の PR に切り出す](github/extract-part-into-independent-pr.md)
 - [積み上げ PR（スタック）をマージする](github/merge-stacked-prs.md)
+- [大きな issue を、多くの子 issue（sub-issue）に分ける](github/create-many-sub-issues.md)
 
 ## Web
 
