@@ -52,6 +52,7 @@
 - [Cloudflare Containers の Go サーバーから D1 を使う](cloudflare/containers-go-d1-gateway.md)
 - [D1 を使う Go の DB ライブラリを選ぶ（ent・sqlc・bun）](cloudflare/go-sql-library-for-d1.md)
 - [今ある TypeScript のアプリに、GraphQL Yoga と Pothos で GraphQL を足す](cloudflare/graphql-yoga-pothos-existing-app.md)
+- [D1 で、複数の親の子を 1 ページずつ、カーソルで 1 つの文で読む](cloudflare/d1-keyset-page-per-parent.md)
 
 ## Auth0
 
@@ -188,6 +189,7 @@
 - [リポジトリの Playwright の設定を変えずに、待ち時間だけ延ばして実行する](playwright/extend-config-timeout.md)
 - [スクリーンショットで要素を囲んだ outline が、横スクロールの並びの中で切れる](playwright/highlight-outline-clipped.md)
 - [Playwright で CSS アニメーションをコマごとに確かめる](playwright/check-css-animation-frames.md)
+- [回線の制限（CDP）は、Service Worker を通る通信には効かない](playwright/network-throttling-service-worker.md)
 
 ## Vitest
 
