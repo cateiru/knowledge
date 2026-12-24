@@ -101,6 +101,12 @@
 - [削除ボタンを詳細ページから編集ページへ移すときに確かめること](nextjs/move-delete-button-to-edit-page.md)
 - [ホームのページをなくして、一覧をトップにするときに確かめること](nextjs/remove-home-page.md)
 
+## GraphQL
+
+- [Pothos の builder を共有すると、next dev でファイルを変えたときに型の重複エラーになる](graphql/pothos-next-dev-duplicate-types.md)
+- [GraphQL Yoga を Cookie 認証のアプリに置くときに、変えておく既定の動き](graphql/yoga-security-defaults.md)
+- [GraphQL Code Generator で、画面に要るクエリだけをブラウザに送る](graphql/codegen-string-documents-per-file.md)
+
 ## Nivo
 
 - [Nivo の ScatterPlot で、日ごとの列に時刻の点を並べる](nivo/scatterplot-daily-columns.md)
@@ -166,6 +172,7 @@
 - [カレンダーアプリが購読する iCalendar のフィードを返す](web/icalendar-subscription-feed.md)
 - [メールの「配信停止」を、ログインなしのワンクリックに対応させる（List-Unsubscribe）](web/list-unsubscribe-one-click.md)
 - [ログイン後の戻り先の検証で、ドットセグメントから `//<ホスト>` が作られる](web/open-redirect-dot-segments.md)
+- [利用者が切り替わったとき、QueryClient を替えるだけでは前の人のデータが残る](web/react-query-client-per-user.md)
 
 ## Playwright
 
@@ -187,6 +194,7 @@
 - [開閉状態を localStorage に保存する部品を Vitest でテストする](vitest/localstorage-persisted-disclosure-test.md)
 - [`startTransition` の await のあとの表示が、送信中の表示より先に出てテストが落ちる](vitest/async-transition-pending-race.md)
 - [大きな Uint8Array を toEqual で比べると、CI でときどきタイムアウトする](vitest/large-typed-array-to-equal-timeout.md)
+- [Vitest で「Cannot use GraphQLObjectType from another module or realm」になる](vitest/graphql-another-module-or-realm.md)
 
 ## VRT
 
