@@ -72,3 +72,19 @@ client-zip を選んだ。使うときの注意は次のとおり。
 - 書く前に `predictLength(...)` で zip の大きさを正確に求められる（大きさだけを渡せる）。workerd で作った zip の大きさと一致した。R2 のパートの数の上限（10,000）から決まる大きさ（8 MiB のパートなら約 78 GiB）を超えるかの判定に使った
 - ファイルの日時は `Date` のローカル時刻の値で書く。Workers は UTC、`next dev` は端末のタイムゾーンなので、日本時間で書きたいときは日本時間の年月日・時刻をローカル時刻として持つ `Date`（`new Date(年, 月, 日, 時, 分, 秒)`）を渡す
 - データ記述子を必ず使うため、上に書いたとおり先頭から順に読むツールでは展開できない。OS の展開機能や Python のように、末尾の一覧から読むツールでは問題ない
+
+## CPU 時間の上限と、コンテナに移すかどうか
+
+2026年12月に、client-zip 2.5.1 で圧縮しない zip を作り、8 MiB ずつのバッファに写すところまでの CPU 時間を、手元の Node.js 22 で測った（R2 の読み書きは含まない。Workers 上の値ではない）。
+
+- 2 GiB で約 6.5 秒（1 秒あたり約 300 MiB）。ファイルの大きさを 3 MiB と 64 MiB で変えても、ほぼ同じだった
+- 同じ量を Go の `archive/zip`（`zip.Store`）で作ると 0.1 秒未満だった。client-zip は CRC を JavaScript で計算しているため、差が大きい
+
+Workflows の 1 ステップの CPU 時間は、[既定で 30 秒、設定で 5 分まで](https://developers.cloudflare.com/workflows/reference/limits/)。R2 の読み書きを待つ時間は含まれない。上の速さなら、既定のままで 9 GiB ほど、5 分にすれば 80 GiB ほどまで作れる計算になる。大きな zip を作るなら、`wrangler.toml` で上げておく。
+
+```toml
+[limits]
+cpu_ms = 300_000
+```
+
+Go のほうが速くても、圧縮しない zip だけのために Cloudflare Containers へ移す利点は小さいと判断した。時間の多くは R2 の読み書きの待ちで、コンテナに移すと「R2 → Worker → コンテナ → Worker → R2」と通り道が増える。コンテナは[一定の時間動き続けることが保証されない](https://developers.cloudflare.com/containers/faq/)ため、やり直しの仕組みも残る。圧縮や、画像の変換を一緒に行うなら、コンテナを検討する価値がある。
