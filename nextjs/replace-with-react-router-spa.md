@@ -12,6 +12,16 @@
 | 画面をまたぐ、メモリー上のキャッシュ | 残る | 既定では移動のたびに全体を読み直す | 残る |
 | React の context | 使える | 島の間では共有できない | 使える |
 
+## TanStack Start との違い
+
+TanStack Start（1.170.1）でも、SPA モード（`spa.enabled`）と一部のページの書き出し（`pages` の `prerender`）を併用できた。SPA の HTML は `_shell.html` に、書き出したページは中身入りの HTML になる。
+
+ただし、React の `<ViewTransition>` を使っているアプリでは注意する。React 19.3.1 の最小のアプリで、リンクから 3 回移ったときに `document.startViewTransition` が呼ばれた回数を数えた。
+
+- React Router 8.5.5：3 回
+- TanStack Router 1.171.0：0 回。`<ViewTransition>` を root に置いても、各ルートの中に置いても同じだった
+- TanStack Router の `defaultViewTransition: true`：3 回。ブラウザの API を直接呼ぶ仕組みで、React の `<ViewTransition>` とは別のもの
+
 ## 画面のコードを変えずに試す
 
 本体を書き換える前に、リポジトリの写しで試せる。`next/navigation` と `next/link` を、Vite の `resolve.alias` で自作の部品に差し替える。
