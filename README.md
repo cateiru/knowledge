@@ -37,6 +37,7 @@
 - [Workers のカスタムドメインを wrangler の routes で付け替える](cloudflare/workers-custom-domain-switch.md)
 - [Access のアプリケーションを cf コマンドで安全に書き換える](cloudflare/access-applications-cf-cli.md)
 - [Hono の API と Vite の React SPA を 1 つの Worker で配信する](cloudflare/workers-hono-api-vite-spa.md)
+- [Workers の静的アセットで SPA を配信するとき、ない JS に HTML を返さない](cloudflare/spa-missing-assets-404.md)
 - [Workers で大きな zip を R2 へ少しずつ書き出す](cloudflare/workers-streaming-zip-to-r2.md)
 - [next dev（getPlatformProxy）では、同じ Worker の Workflow を呼べない](cloudflare/workflows-get-platform-proxy.md)
 - [postgres.js v4 を OpenNext と Hyperdrive で使うときは workerd 版をバンドルさせる](cloudflare/postgres-js-v4-hyperdrive-workerd.md)
@@ -101,6 +102,7 @@
 - [ページを移動するとき、一覧のアイコンを移った先の見出しまで動かす](nextjs/view-transition-shared-element.md)
 - [削除ボタンを詳細ページから編集ページへ移すときに確かめること](nextjs/move-delete-button-to-edit-page.md)
 - [ホームのページをなくして、一覧をトップにするときに確かめること](nextjs/remove-home-page.md)
+- [ログインが必要なアプリの画面を静的に配信するとき、Next.js の代わりを選ぶ](nextjs/replace-with-react-router-spa.md)
 
 ## GraphQL
 
