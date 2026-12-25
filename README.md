@@ -107,6 +107,9 @@
 - [Pothos の builder を共有すると、next dev でファイルを変えたときに型の重複エラーになる](graphql/pothos-next-dev-duplicate-types.md)
 - [GraphQL Yoga を Cookie 認証のアプリに置くときに、変えておく既定の動き](graphql/yoga-security-defaults.md)
 - [GraphQL Code Generator で、画面に要るクエリだけをブラウザに送る](graphql/codegen-string-documents-per-file.md)
+- [Server Action の操作を GraphQL にそろえるときに決めておくこと](graphql/server-action-to-graphql.md)
+- [GraphQL の読み取りで、副作用を 1 回のリクエストに 1 回だけ行う](graphql/request-scoped-side-effect.md)
+- [Graphcache で、書き込みの後に古い一覧が残らないようにする](graphql/graphcache-updates-completeness.md)
 
 ## Nivo
 
@@ -154,6 +157,7 @@
 
 - [PR のレビューコメントに、スレッドの返信として答える](github/reply-to-review-comments.md)
 - [Codex の PR 自動レビューが終わったかを gh で判定する](github/codex-review-status.md)
+- [gh の statusCheckRollup には、取り消された古い CI も残る](github/status-check-rollup-cancelled.md)
 - [PR の変更検知で、version だけを上げた package.json を除く](github/ignore-version-only-package-json.md)
 - [PR の変更ファイルで、ジョブを実行するかを決めるときの落とし穴](github/pr-changed-files-job-filter.md)
 - [コンフリクトしている PR では、pull_request の GitHub Actions が起動しない](github/conflicting-pr-skips-actions.md)
