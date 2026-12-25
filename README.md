@@ -75,6 +75,7 @@
 ## Claude Code
 
 - [Claude Code に作業の知識を毎回書き留めさせる](claude-code/knowledge-recording.md)
+- [Claude Code のメモリを、リポジトリの文書に移して共有する](claude-code/move-local-memory-to-repo.md)
 - [バックグラウンドのコマンドの「完了」の通知が、終わる前に届くことがある](claude-code/background-task-early-notification.md)
 - [本番サーバーの Claude Code にデプロイを頼み、問題が出たら直して頼み直す](claude-code/delegate-deploy-to-server-session.md)
 - [Claude Code の Remote Control を、すべてのセッションで有効にする](claude-code/remote-control-always-on.md)
