@@ -61,6 +61,7 @@
 - [既存の Auth0 の設定を OpenTofu に取り込む](auth0/opentofu-import-existing-tenant.md)
 - [Auth0 の無料プランでのメールの文面・言語と、Custom Email Provider での確かめ方](auth0/free-plan-emails.md)
 - [Auth0 のログイン画面の見た目を、無料プランのままテーマで変える（OpenTofu）](auth0/universal-login-theme-opentofu.md)
+- [アカウントの削除のときに、アプリから Auth0 のユーザーを消す](auth0/delete-user-from-app.md)
 
 ## Terraform・OpenTofu
 
@@ -181,6 +182,8 @@
 - [メールの「配信停止」を、ログインなしのワンクリックに対応させる（List-Unsubscribe）](web/list-unsubscribe-one-click.md)
 - [ログイン後の戻り先の検証で、ドットセグメントから `//<ホスト>` が作られる](web/open-redirect-dot-segments.md)
 - [利用者が切り替わったとき、QueryClient を替えるだけでは前の人のデータが残る](web/react-query-client-per-user.md)
+- [家族やチームでデータを共有するサービスに、アカウントの削除を作る](web/account-deletion-with-shared-data.md)
+- [Web アプリのログインを、スマホアプリからも使えるようにする](web/mobile-app-login-via-web-session.md)
 
 ## Playwright
 
