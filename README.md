@@ -52,6 +52,7 @@
 - [React Email のテンプレートを Workers で HTML にして、Email Service で送る](cloudflare/react-email-on-workers.md)
 - [Cloudflare Containers の Go サーバーから D1 を使う](cloudflare/containers-go-d1-gateway.md)
 - [D1 を使う Go の DB ライブラリを選ぶ（ent・sqlc・bun）](cloudflare/go-sql-library-for-d1.md)
+- [Cloudflare Containers を Durable Object から動かすときのハマりどころ](cloudflare/containers-durable-object-pitfalls.md)
 - [今ある TypeScript のアプリに、GraphQL Yoga と Pothos で GraphQL を足す](cloudflare/graphql-yoga-pothos-existing-app.md)
 - [D1 で、複数の親の子を 1 ページずつ、カーソルで 1 つの文で読む](cloudflare/d1-keyset-page-per-parent.md)
 
@@ -105,6 +106,7 @@
 - [削除ボタンを詳細ページから編集ページへ移すときに確かめること](nextjs/move-delete-button-to-edit-page.md)
 - [ホームのページをなくして、一覧をトップにするときに確かめること](nextjs/remove-home-page.md)
 - [ログインが必要なアプリの画面を静的に配信するとき、Next.js の代わりを選ぶ](nextjs/replace-with-react-router-spa.md)
+- [next dev が、何も開いていないのにメモリを使い切って落ちる](nextjs/turbopack-dev-cache-out-of-memory.md)
 
 ## GraphQL
 
@@ -184,6 +186,7 @@
 - [利用者が切り替わったとき、QueryClient を替えるだけでは前の人のデータが残る](web/react-query-client-per-user.md)
 - [家族やチームでデータを共有するサービスに、アカウントの削除を作る](web/account-deletion-with-shared-data.md)
 - [Web アプリのログインを、スマホアプリからも使えるようにする](web/mobile-app-login-via-web-session.md)
+- [iPhone の Safari で、写真の選択欄から HEIC が届くか JPEG が届くか](web/ios-safari-heic-file-input.md)
 
 ## Playwright
 
