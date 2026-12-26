@@ -49,3 +49,24 @@ PR をマージすると、その上の PR は GitHub が自動で main の上�
 - `merge-async` に渡す `sha` は、載せ直されたあとの head の SHA にする。
 
 `gh pr view <番号> --json headRefOid` で今の head を確かめてから渡す。
+
+## スタックから外れたブランチは、載せ直されない
+
+載せ直されるのは、GitHub がスタックとして扱っている PR だけだった。スタックの一番上のブランチを base にした下書きの PR は載せ直されず、base が main に変わったあとにコンフリクトした。中身は合っているのに、載せ直しの前と後で同じ変更が別のコミットになり、履歴が分かれたため。
+
+積んだときの土台と今の main の中身が同じなら、履歴だけをつなげば済む。先に、同じであることを確かめる。
+
+```sh
+# <旧土台> は、このブランチを切ったときの、下のブランチの先頭のコミット
+git diff --quiet <旧土台> origin/main && echo "中身は同じ"
+
+tree=$(git rev-parse 'HEAD^{tree}')
+git merge -s ours origin/main
+[ "$(git rev-parse 'HEAD^{tree}')" = "$tree" ] && echo "取り込んでも中身は変わらない"
+
+# この PR の変更だけが出ることを確かめる
+git diff origin/main --stat
+```
+
+- `-s ours` は、相手の変更をすべて捨てて、履歴だけをつなぐ。`git diff --quiet` で差が出たとき（main にほかの変更が入ったあとなど）に使うと、その変更を打ち消してしまう。差があるときは、ふつうにマージしてコンフリクトを直す
+- force push が要らないので、レビューのコメントが付いたコミットも残る
