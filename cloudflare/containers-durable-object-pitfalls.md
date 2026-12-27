@@ -41,6 +41,16 @@ Service binding '<BINDING>' references Worker '<worker>' which was not found. [c
 
 `next dev`（getPlatformProxy）では、呼ばれる側が動いていなくても起動でき、呼ぶと 503 と `Worker "<worker>" not found. Make sure it is running locally.` が返る。503 を「今は使えない」として扱っておけば、ローカルの開発で特別扱いが要らない。
 
+## 本番の起動の時間と、自動デプロイ
+
+`basic`（1/4 vCPU・1 GiB）で、20 MB ほどの distroless のイメージを本番で動かして測った（2026年12月）。
+
+- デプロイした直後の 1 回目は、起動を含めて約 5.5〜7 秒
+- 数分止まった後の 1 回目は約 0.7 秒。何時間も使わなかった後は測っていない
+- 動いているときは、`--cpus=0.25` にした手元のコンテナより 3 倍ほど速かった。手元の値は、遅いほうに見積もった目安になる
+
+Workers Builds（Git 連携の自動デプロイ）でも、`wrangler deploy` の中の Docker のビルドがそのまま動いた。追加の設定は要らなかった。
+
 ## 手元と CI
 
 - `wrangler dev`・`wrangler deploy` は `docker build --load` を使う。buildx がないと `unknown flag: --load` で失敗する

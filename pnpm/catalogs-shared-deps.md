@@ -49,3 +49,10 @@ git diff pnpm-lock.yaml | grep '^[-+]' | grep -v specifier
 - 今後両方で使うパッケージを足すときは、catalog に追加することを README などに書いておく。
 - Renovate は pnpm の catalog に対応していて、更新の PR は `pnpm-workspace.yaml` を書き換える形になる（Renovate のドキュメントによる。この変更のあとの更新 PR はまだ見ていない）。
 - サブパッケージの変更のときだけ CI やデプロイを動かすパスの絞り込みをしている場合は、`pnpm-workspace.yaml` も対象に入れる。catalog の変更はサブパッケージの依存も変えるため。
+
+## 新しいパッケージと catalog の更新が別々にマージされると、lockfile がずれる
+
+新しいパッケージを足す PR と、`catalog` のバージョンを上げる PR が、それぞれ CI を通ってから順にマージされると、Git では衝突しないまま、`pnpm-lock.yaml` の新しいパッケージの部分だけが古いバージョンを指して残ることがある（2026年12月に起きた）。マージした後のブランチで `pnpm install --frozen-lockfile` が `ERR_PNPM_OUTDATED_LOCKFILE` で失敗し、CI も自動デプロイも止まる。
+
+- 直すときは `pnpm install --fix-lockfile --lockfile-only`。`--fix-lockfile` を付けないと、同じエラーで失敗した
+- 防ぐには、パッケージを足す PR に、マージの直前に既定のブランチを取り込んで CI を通す

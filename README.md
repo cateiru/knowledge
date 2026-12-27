@@ -147,6 +147,7 @@
 ## Go
 
 - [Go で、cgo を使わずに写真のサムネイルを作る（JPEG・HEIC の速さとメモリ）](go/image-thumbnail-without-cgo.md)
+- [Go で、cgo を使わずに HEIC を JPEG に変換する（色・向き・壊れたファイルへの備え）](go/heic-to-jpeg-without-cgo.md)
 
 ## pnpm
 
