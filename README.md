@@ -108,6 +108,11 @@
 - [ログインが必要なアプリの画面を静的に配信するとき、Next.js の代わりを選ぶ](nextjs/replace-with-react-router-spa.md)
 - [next dev が、何も開いていないのにメモリを使い切って落ちる](nextjs/turbopack-dev-cache-out-of-memory.md)
 
+## React Router
+
+- [Next.js の App Router から React Router の SPA に移すときの進め方とハマりどころ](react-router/migrate-from-next-app-router.md)
+- [React Router の SPA で、開発サーバーでは出ずに本番のビルドでだけ起きる違い](react-router/spa-dev-and-production-differences.md)
+
 ## GraphQL
 
 - [Pothos の builder を共有すると、next dev でファイルを変えたときに型の重複エラーになる](graphql/pothos-next-dev-duplicate-types.md)

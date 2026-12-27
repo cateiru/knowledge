@@ -27,6 +27,23 @@ run_worker_first = ["/api/*"]
 
 これで、画面のパスは 200、ない JS と知らない URL は 404 になった。
 
+## 404 を Worker で作る
+
+`404-page` では、ない JS への 404 にも `_headers` の `immutable` が付く。新しい版に切り替わる途中で、まだ配られていない JS を読んだブラウザが、「見つからなかった」ことを 1 年覚えるおそれがある（推測）。
+
+`not_found_handling = "none"` にして、404 を Worker で返すと、`Cache-Control` を自分で決められる（2026年12月、`wrangler dev` 4.177.0 で確かめた）。
+
+```ts
+const response = await env.ASSETS.fetch(request);
+if (response.status !== 404) return response;
+return new Response("Not Found", {
+  status: 404,
+  headers: { "Cache-Control": "no-store" },
+});
+```
+
+ブラウザがページとして開いたとき（`Accept` に `text/html` がある）は、同じ 404 で SPA の HTML を返し、中身は画面に描かせた。
+
 ## 注意
 
 - 書き換え先は `/index.html` ではなく `/` にする。`/index.html` と書くと、`Infinite loop detected in this rule` と警告されて無視された
