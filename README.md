@@ -218,6 +218,7 @@
 - [react-aria のダイアログの中で blur() すると、フォーカスが戻って VRT が揺れる](vrt/react-aria-modal-blur-refocus.md)
 - [メールの HTML を Playwright の VRT で撮る](vrt/email-html-vrt.md)
 - [「きょう」「きのう」のような相対的な日付の表示を VRT で撮る](vrt/relative-date-headings-seed.md)
+- [テストのやり直しで残ったデータが、VRT の比較元の画像に写り込む](vrt/failed-test-leftover-in-baseline.md)
 
 ## CSS
 
