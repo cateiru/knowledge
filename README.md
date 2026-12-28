@@ -224,6 +224,7 @@
 ## VRT
 
 - [reg-suit の差分画像で、要素の高さが変わっただけかを見分ける](vrt/reg-suit-diff-layout-shift.md)
+- [reg-suit の設定ファイルを、ルートではない場所に置く](vrt/reg-suit-config-path.md)
 - [react-aria のダイアログの中で blur() すると、フォーカスが戻って VRT が揺れる](vrt/react-aria-modal-blur-refocus.md)
 - [メールの HTML を Playwright の VRT で撮る](vrt/email-html-vrt.md)
 - [「きょう」「きのう」のような相対的な日付の表示を VRT で撮る](vrt/relative-date-headings-seed.md)
