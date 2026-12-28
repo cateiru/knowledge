@@ -56,6 +56,7 @@
 - [Cloudflare Containers を Durable Object から動かすときのハマりどころ](cloudflare/containers-durable-object-pitfalls.md)
 - [今ある TypeScript のアプリに、GraphQL Yoga と Pothos で GraphQL を足す](cloudflare/graphql-yoga-pothos-existing-app.md)
 - [D1 で、複数の親の子を 1 ページずつ、カーソルで 1 つの文で読む](cloudflare/d1-keyset-page-per-parent.md)
+- [D1 で、一覧の並べ替えを 1 つの UPDATE 文で保存する](cloudflare/d1-reorder-rows-with-json-each.md)
 
 ## Auth0
 
@@ -197,6 +198,7 @@
 - [裏でサーバーに Cookie を付け直してもらうとき、待つあいだの変更を失わないようにする](web/cookie-reissue-race.md)
 - [テーマなどの表示の設定を、Cookie と localStorage のどちらに置くか](web/browser-setting-cookie-or-localstorage.md)
 - [iPhone の Safari で、写真の選択欄から HEIC が届くか JPEG が届くか](web/ios-safari-heic-file-input.md)
+- [一覧の並べ替えを「上へ」「下へ」のボタンで作る](web/reorder-list-with-buttons.md)
 
 ## Playwright
 
