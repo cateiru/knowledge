@@ -102,3 +102,30 @@ wrangler d1 execute <binding> --remote --json --command \
 ```sh
 git worktree remove /path/to/worktree
 ```
+
+## 列を消すマイグレーションは、デプロイの後に適用する
+
+列の追加とは逆に、列の削除は、その列を読まないコードのデプロイが終わってから適用する。2026年12月に、次の順で適用した。
+
+1. マージし、同じ DB を使うすべての Worker のデプロイが終わるのを待つ。`wrangler deployments list --json` の最後の要素で、
+   新しい版が 100% になっているかを見る。
+2. 待つ間に別の PR が自動でマージされることもある。見覚えのないデプロイがあったら、`git fetch` して `main` の新しい
+   コミットのものかを確かめる。
+3. `migrations list` で、未適用が消すマイグレーションだけであることを確かめ、Time Travel のブックマークを控える。
+4. プレビュー用の D1 に適用し、問題がなければ本番に適用する。
+5. 列が消えたかを、`sqlite_master` で確かめる。インデックスの行も `tbl_name` で一緒に見られる。
+
+```sh
+wrangler d1 execute <binding> --remote --json --command \
+  "SELECT COUNT(*) AS refs FROM sqlite_master WHERE tbl_name='<table>' AND sql LIKE '%<column>%'"
+```
+
+SQLite の仕様では、インデックスがある列は、先に `DROP INDEX` しないと `DROP COLUMN` できない。drizzle-kit 0.31 の `generate` は、
+この順番で SQL を作った。
+
+プレビュー用の D1 をすべてのブランチで共有していると、変更を取り込んでいないブランチのプレビューは、適用した後に
+エラーになる。`main` を取り込めば直る。
+
+`--config <file>` を変数に入れて渡すと、zsh では 1 つの引数になって失敗する
+（[zsh で、変数に入れたコマンドが「command not found」になる](../shell/zsh-variable-command-no-word-splitting.md)）。
+指定が抜けたまま動くと本番に適用されるおそれがあるため、`--config` はコマンドに直接書く。
