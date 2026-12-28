@@ -224,6 +224,7 @@
 - [メールの HTML を Playwright の VRT で撮る](vrt/email-html-vrt.md)
 - [「きょう」「きのう」のような相対的な日付の表示を VRT で撮る](vrt/relative-date-headings-seed.md)
 - [テストのやり直しで残ったデータが、VRT の比較元の画像に写り込む](vrt/failed-test-leftover-in-baseline.md)
+- [積み上げ PR の VRT が、比べる元の画像がないまま成功する](vrt/stacked-pr-missing-baseline.md)
 
 ## CSS
 

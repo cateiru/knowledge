@@ -22,6 +22,19 @@ build: {
 
 100 画面ほどのアプリで、CSS は gzip 後 27KB、最初に読む JavaScript は 9KB 増えた。画面ごとに分ける利点より、順番が決まることを選んだ。
 
+## `composes: … from` で取り込む CSS が、取り込む側ごとに写される
+
+上の対処で順番をそろえても、`composes: button from "./Button.module.css"` のように別のファイルから取り込むクラスだけは、上書きが効かないことがあった。Vite は、取り込む側の CSS ごとに、取り込まれる CSS を写す。同じクラスの写しがファイルのあちこちに入り、最後の写しが、それより前にある画面からの上書きを打ち消す。詳細度が同じなので、後に書かれたほうが勝つ。開発サーバーでは正しい見た目だったため、本番の形で撮った画像の比較で見つかった。
+
+写しを捨てて、取り込まれる CSS を 1 つのモジュールとして先に読み込ませる、小さな Vite のプラグインで直した。
+
+- 1 つ目のプラグイン（`enforce: "pre"`）で、元の CSS から `composes: … from "…"` のファイルを集める
+- PostCSS のプラグインの `OnceExit` で、`node.source.input.file` が自分のファイルと違う `.module.css` の規則を消す。CSS Modules の処理が写しを入れるのも `OnceExit` なので、それより早い段階では、まだ写しがない
+- 2 つ目のプラグイン（`enforce: "post"`）で、CSS から作られた JavaScript の先頭に、集めたファイルの `import` を足す
+- 2 つ目のプラグインは `moduleSideEffects: "no-treeshake"` を返す。付けないと、値を使わない `import` だけの CSS Modules が捨てられ、ほかの部品の CSS が消えた
+
+`css.postcss` をプラグインから指定すると、`postcss.config.*` は読まれなくなる。そこに書いていたもの（autoprefixer など）も並べて指定する。
+
 ## どの URL でも同じ HTML なので、属性の違いが残る
 
 SPA の HTML は、ビルドのときに `/` として描いたもの。開発サーバーは URL ごとに描くため、同じにならない。
