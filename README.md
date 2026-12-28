@@ -192,6 +192,7 @@
 - [利用者が切り替わったとき、QueryClient を替えるだけでは前の人のデータが残る](web/react-query-client-per-user.md)
 - [家族やチームでデータを共有するサービスに、アカウントの削除を作る](web/account-deletion-with-shared-data.md)
 - [Web アプリのログインを、スマホアプリからも使えるようにする](web/mobile-app-login-via-web-session.md)
+- [裏でサーバーに Cookie を付け直してもらうとき、待つあいだの変更を失わないようにする](web/cookie-reissue-race.md)
 - [iPhone の Safari で、写真の選択欄から HEIC が届くか JPEG が届くか](web/ios-safari-heic-file-input.md)
 
 ## Playwright
