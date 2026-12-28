@@ -1,6 +1,6 @@
-# 一覧のカードを dnd-kit で並べ替える（React）
+# フォームの中のカードを dnd-kit で並べ替える（React）
 
-一覧を「並べ替えモード」に切り替え、表示しているカードをそのままドラッグ＆ドロップで動かす画面を作ったときのメモ。2026年12月に React 19 と `@dnd-kit/react` 0.5.4 で作り、Chromium のマウス・キーボード・タッチの再現で確かめた。iPhone の実機では確かめていない。
+入力欄の入ったカードが縦に並ぶフォームで、カードをドラッグ＆ドロップで並べ替えられるようにしたときのメモ。2026年12月に React 19 と `@dnd-kit/react` 0.5.4 で作り、Chromium のマウス・キーボード・タッチの再現で確かめた。iPhone の実機では確かめていない。
 
 `@dnd-kit/react` は、以前の `@dnd-kit/core`・`@dnd-kit/sortable` を作り直したもので、使い方が違う。0.x なので、版は固定する。
 
@@ -26,31 +26,47 @@
 - `RestrictToVerticalAxis` は `@dnd-kit/abstract/modifiers`、`PointerSensor`・`KeyboardSensor`・`Accessibility` は `@dnd-kit/dom` にある。pnpm では、直接 import するなら依存にも書く
 - 画面の端での自動スクロールと、Esc での取り消しは、何もしなくても動いた
 
-## 離した直後に保存すると、並べ替えが失われる
+## 離した直後に保存すると、前の順番のままになる
 
-`onDragEnd` の中の state の更新は、dnd-kit が `startTransition` で包む。画面では並べ替わって見えていても、React が描き直すまでは、「完了」ボタンの処理が見ている state は**前の順番**のまま。
+`onDragEnd` の中の state の更新は、dnd-kit が `startTransition` で包む。画面では並べ替わって見えていても、React が描き直すまでは、ボタンの処理が見ている state も、入力欄の `name`（`items.0.amount` など）も**前の順番**のまま。
 
-「順番が変わっていなければ送らずに終える」と書いていたため、離してすぐ「完了」を押すと、並べ替えが黙って捨てられた。3 件の一覧では起きず、57 件では 8 通りの試し方のうち 3 通りで起きた。
+3 件の一覧では起きなかったが、57 件の一覧で、離してすぐ「完了」を押すと、8 通りの試し方のうち 3 通りで並べ替えが失われた。
 
-最新の順番を ref にも持ち、保存するときはそちらを読む。
+`flushSync` で包むと、その場で描き直せる。
 
 ```tsx
-const latest = useRef(items);
-
-const reorder = (update: (current: Item[]) => Item[]) => {
-  latest.current = update(latest.current);
-  setItems(latest.current);
-};
+onDragEnd={({ canceled, operation: { source } }) => {
+  if (!canceled && isSortable(source)) {
+    const { initialIndex, index } = source;
+    flushSync(() => onMove(initialIndex, index));
+  }
+}}
 ```
 
-単体テストでは、並べ替えの部品を「`startTransition` の中で `onChange` を呼ぶボタン」に置き換え、1 つの `act` の中で続けて「完了」を押すと再現できる。
+## 写しの入力欄が、同じ名前でフォームに残る
 
-```tsx
-await act(async () => {
-  move.click();
-  finish.click();
+つかんでいるカードは浮かせて動かすため、元の場所には、カードを複製した写しが置かれる。写しの中の入力欄も `name` を持ったままなので、`new FormData(form)` には**同じ名前の値が 2 つ**入る。写しは、離した後の収まる動きが終わるまで（測ったときは 150ms 後にも）残っていた。ラジオボタンだけは、選択が外れないよう別の名前に変えてある。
+
+`formData.get(name)` は先に見つかったほうを返すため、離した直後に保存すると、別のカードの値を取り違えることがある。送る値は、React の state から入れ直す。
+
+```ts
+items.forEach((item, index) => {
+  // set は、同じ名前の値をすべて消して 1 つにする
+  formData.set(`items.${index}.amount`, item.amount);
 });
 ```
+
+## 送った後のエラーが、別のカードに付く
+
+エラーを `items.1.amount` のように順番で持っていると、エラーが出た後に並べ替えたとき、別のカードにエラーが移る。送ったときのキーの並びを結果と一緒に覚えておき、キーから元の順番を引く。
+
+## カードが 1 つだけのとき
+
+持ち手を出さずに `ref` だけを付けると、読み上げ用のプラグインが、カード全体に `role="button"` や `tabindex="0"` を付ける。並べ替えられないあいだは `ref` も渡さない。
+
+## CSS アニメーションがやり直される
+
+足したカードを広げながら出すような CSS アニメーションは、並べ替えで DOM の要素が置き直されると、最初から再生される。`animationend` で、アニメーション用の属性を外しておく。
 
 ## タッチで長押しを待たせない
 

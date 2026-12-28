@@ -199,7 +199,7 @@
 - [テーマなどの表示の設定を、Cookie と localStorage のどちらに置くか](web/browser-setting-cookie-or-localstorage.md)
 - [iPhone の Safari で、写真の選択欄から HEIC が届くか JPEG が届くか](web/ios-safari-heic-file-input.md)
 - [一覧の並べ替えを「上へ」「下へ」のボタンで作る](web/reorder-list-with-buttons.md)
-- [一覧のカードを dnd-kit で並べ替える（React）](web/reorder-cards-with-dnd-kit.md)
+- [フォームの中のカードを dnd-kit で並べ替える（React）](web/reorder-form-cards-with-dnd-kit.md)
 
 ## Playwright
 
