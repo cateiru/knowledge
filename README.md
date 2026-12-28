@@ -191,6 +191,7 @@
 - [ログイン後の戻り先の検証で、ドットセグメントから `//<ホスト>` が作られる](web/open-redirect-dot-segments.md)
 - [利用者が切り替わったとき、QueryClient を替えるだけでは前の人のデータが残る](web/react-query-client-per-user.md)
 - [家族やチームでデータを共有するサービスに、アカウントの削除を作る](web/account-deletion-with-shared-data.md)
+- [管理者だけに絞っていた機能を、決めた日にすべてのユーザーへ公開する](web/publish-gated-feature.md)
 - [Web アプリのログインを、スマホアプリからも使えるようにする](web/mobile-app-login-via-web-session.md)
 - [裏でサーバーに Cookie を付け直してもらうとき、待つあいだの変更を失わないようにする](web/cookie-reissue-race.md)
 - [テーマなどの表示の設定を、Cookie と localStorage のどちらに置くか](web/browser-setting-cookie-or-localstorage.md)
