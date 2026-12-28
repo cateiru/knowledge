@@ -193,6 +193,7 @@
 - [家族やチームでデータを共有するサービスに、アカウントの削除を作る](web/account-deletion-with-shared-data.md)
 - [Web アプリのログインを、スマホアプリからも使えるようにする](web/mobile-app-login-via-web-session.md)
 - [裏でサーバーに Cookie を付け直してもらうとき、待つあいだの変更を失わないようにする](web/cookie-reissue-race.md)
+- [テーマなどの表示の設定を、Cookie と localStorage のどちらに置くか](web/browser-setting-cookie-or-localstorage.md)
 - [iPhone の Safari で、写真の選択欄から HEIC が届くか JPEG が届くか](web/ios-safari-heic-file-input.md)
 
 ## Playwright
