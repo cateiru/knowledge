@@ -84,4 +84,4 @@ await page.route("https://cloudflareinsights.com/**", async (route) => {
 
 ## OpenTofu でサイトを作る
 
-Cloudflare のプロバイダ（5.29.0）の `cloudflare_web_analytics_site` に、`host` と `auto_install = false` を渡し、`site_token` を出力する。API トークンには Account Settings の Edit が要る。`tofu validate` までは通したが、apply はまだしていない。ゾーンがすでに Web Analytics に登録されているとき、その中のホスト名を別のサイトとして作れるかも、まだ確かめていない。
+Cloudflare のプロバイダ（5.29.0）の `cloudflare_web_analytics_site` に、`host` と `auto_install = false` を渡し、`site_token` を出力する。API トークンには Account Settings の Edit が要る。ゾーンがすでに Web Analytics に登録されていても（自動の差し込みは無効）、その中のホスト名を別のサイトとして作れた。適用したあとにもう一度 plan しても、差分は出なかった。
