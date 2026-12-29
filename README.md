@@ -59,6 +59,7 @@
 - [今ある TypeScript のアプリに、GraphQL Yoga と Pothos で GraphQL を足す](cloudflare/graphql-yoga-pothos-existing-app.md)
 - [D1 で、複数の親の子を 1 ページずつ、カーソルで 1 つの文で読む](cloudflare/d1-keyset-page-per-parent.md)
 - [D1 で、一覧の並べ替えを 1 つの UPDATE 文で保存する](cloudflare/d1-reorder-rows-with-json-each.md)
+- [D1（SQLite）で「最近はじめて記録したもの」を、古い記録をたどらずに読む](cloudflare/d1-first-seen-recently.md)
 
 ## Auth0
 
