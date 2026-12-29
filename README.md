@@ -259,6 +259,7 @@
 - [並びに足した要素を、高さを 0 から広げながら出す](css/expand-added-list-item.md)
 - [見出しの文字とアイコンの縦の中央をそろえる](css/align-icon-with-japanese-text.md)
 - [大きさを測らずに、CSS だけで小さなグラフの文字を置く](css/small-chart-labels-without-measuring.md)
+- [文節で折り返す word-break: auto-phrase は、lang="ja" がないと効かない](css/auto-phrase-needs-lang.md)
 
 ## SVG
 
