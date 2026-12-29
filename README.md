@@ -32,6 +32,7 @@
 - [ダッシュボードでシークレットを変えると、プレビューのコードが本番に出ることがある](cloudflare/secret-edit-deploys-latest-uploaded-version.md)
 - [ハッシュで保存していたメールアドレスを、平文の列へ段階的に移す](cloudflare/d1-hashed-email-to-plain-column.md)
 - [Drizzle の D1 の batch で、同じ列名を JOIN した SELECT の値が入れ替わる](cloudflare/drizzle-d1-batch-duplicate-columns.md)
+- [Vitest の中から Miniflare の D1 を使い、テスト用の DB との違いを確かめる](cloudflare/miniflare-d1-in-vitest.md)
 - [Drizzle で同じテーブルを 2 回 JOIN する](cloudflare/drizzle-join-same-table-twice.md)
 - [Drizzle の select に書いた相関サブクエリで、外側の列の表名が消える](cloudflare/drizzle-correlated-subquery-column-prefix.md)
 - [運用スクリプトから D1 を Drizzle で読み書きする（wrangler d1 execute をやめる）](cloudflare/scripts-d1-drizzle-get-platform-proxy.md)
@@ -125,6 +126,7 @@
 - [Graphcache で、書き込みの後に古い一覧が残らないようにする](graphql/graphcache-updates-completeness.md)
 - [Pothos で、1 つの定義から一部だけを公開するスキーマを作る](graphql/pothos-restricted-public-schema.md)
 - [GraphiQL を、CDN を使わずに自分のサイトから配信する](graphql/self-host-graphiql.md)
+- [条件で出し分けるカードを、数百種類まで増やせる形で GraphQL から返す](graphql/many-rule-based-cards.md)
 
 ## Nivo
 
