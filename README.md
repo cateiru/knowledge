@@ -243,6 +243,7 @@
 - [VRT でブラウザの `new Date()` を固定し、日付のためのマスクをなくす](vrt/freeze-browser-clock.md)
 - [テストのやり直しで残ったデータが、VRT の比較元の画像に写り込む](vrt/failed-test-leftover-in-baseline.md)
 - [積み上げ PR の VRT が、比べる元の画像がないまま成功する](vrt/stacked-pr-missing-baseline.md)
+- [reg-suit の比べる元を、画像のあるコミットから自分で選ぶ](vrt/reg-suit-baseline-with-snapshot.md)
 
 ## CSS
 
