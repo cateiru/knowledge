@@ -23,6 +23,17 @@ docker exec <container> sh -c 'apt-get update -qq && apt-get install -y -qq ca-c
 docker restart <container>
 ```
 
+開発サーバーがコンテナの主なプロセスだと、起動に失敗した時点でコンテナも止まり、`docker exec` が使えない。このときは、止まったままのコンテナにホストの証明書をコピーする（2026年12月に確かめた）。slim イメージには `/etc/ssl/certs` もなく、ファイルだけの `docker cp` は失敗するため、ディレクトリごとコピーする。
+
+```sh
+mkdir -p /path/to/work/ssl/certs
+cp -L /etc/ssl/certs/ca-certificates.crt /path/to/work/ssl/certs/
+docker cp /path/to/work/ssl <container>:/etc/
+docker start <container>
+```
+
+`docker compose up` は、設定やイメージが変わっているとコンテナを作り直すため、手で入れた証明書が消える。続きから動かすだけなら `docker start` を使う。
+
 ただし、これは動いているコンテナに入れただけなので、イメージを作り直すと再発する。恒久的には Dockerfile に入れておく。
 
 ```dockerfile
