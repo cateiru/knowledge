@@ -169,6 +169,10 @@
 
 - [Renovate で Node.js の更新を止める](renovate/disable-node-updates.md)
 
+## TypeScript
+
+- [数千ファイルの移動と import の書き換えを、動作を変えずに行う](typescript/move-files-and-verify.md)
+
 ## GitHub
 
 - [PR のレビューコメントに、スレッドの返信として答える](github/reply-to-review-comments.md)
