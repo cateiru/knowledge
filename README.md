@@ -123,6 +123,8 @@
 - [Server Action の操作を GraphQL にそろえるときに決めておくこと](graphql/server-action-to-graphql.md)
 - [GraphQL の読み取りで、副作用を 1 回のリクエストに 1 回だけ行う](graphql/request-scoped-side-effect.md)
 - [Graphcache で、書き込みの後に古い一覧が残らないようにする](graphql/graphcache-updates-completeness.md)
+- [Pothos で、1 つの定義から一部だけを公開するスキーマを作る](graphql/pothos-restricted-public-schema.md)
+- [GraphiQL を、CDN を使わずに自分のサイトから配信する](graphql/self-host-graphiql.md)
 
 ## Nivo
 
