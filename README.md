@@ -267,6 +267,7 @@
 - [見出しの文字とアイコンの縦の中央をそろえる](css/align-icon-with-japanese-text.md)
 - [大きさを測らずに、CSS だけで小さなグラフの文字を置く](css/small-chart-labels-without-measuring.md)
 - [文節で折り返す word-break: auto-phrase は、lang="ja" がないと効かない](css/auto-phrase-needs-lang.md)
+- [重なる点の縁取りを、すべての点の下に敷く](css/overlapping-dots-outline-below.md)
 
 ## SVG
 
