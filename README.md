@@ -36,6 +36,7 @@
 - [Vitest の中から Miniflare の D1 を使い、テスト用の DB との違いを確かめる](cloudflare/miniflare-d1-in-vitest.md)
 - [Drizzle で同じテーブルを 2 回 JOIN する](cloudflare/drizzle-join-same-table-twice.md)
 - [Drizzle の select に書いた相関サブクエリで、外側の列の表名が消える](cloudflare/drizzle-correlated-subquery-column-prefix.md)
+- [D1 の明細から、日ごとに足して月ごとに平均する（Drizzle の 2 段の集計）](cloudflare/drizzle-monthly-average-from-daily-totals.md)
 - [運用スクリプトから D1 を Drizzle で読み書きする（wrangler d1 execute をやめる）](cloudflare/scripts-d1-drizzle-get-platform-proxy.md)
 - [Workers のカスタムドメインを wrangler の routes で付け替える](cloudflare/workers-custom-domain-switch.md)
 - [Access のアプリケーションを cf コマンドで安全に書き換える](cloudflare/access-applications-cf-cli.md)
@@ -177,6 +178,7 @@
 ## TypeScript
 
 - [数千ファイルの移動と import の書き換えを、動作を変えずに行う](typescript/move-files-and-verify.md)
+- [記録の時刻から「朝7時ごろと、夜7時ごろ」を求める](typescript/find-daily-times.md)
 
 ## GitHub
 
