@@ -179,6 +179,7 @@
 
 - [数千ファイルの移動と import の書き換えを、動作を変えずに行う](typescript/move-files-and-verify.md)
 - [記録の時刻から「朝7時ごろと、夜7時ごろ」を求める](typescript/find-daily-times.md)
+- [記録の間隔や回数から「いつもと違う」を伝えるときの、誤った知らせを減らす](typescript/detect-unusual-from-event-logs.md)
 
 ## GitHub
 
@@ -268,6 +269,7 @@
 - [大きさを測らずに、CSS だけで小さなグラフの文字を置く](css/small-chart-labels-without-measuring.md)
 - [文節で折り返す word-break: auto-phrase は、lang="ja" がないと効かない](css/auto-phrase-needs-lang.md)
 - [重なる点の縁取りを、すべての点の下に敷く](css/overlapping-dots-outline-below.md)
+- [折り返す並びの中で、長い名前だけがはみ出す](css/nowrap-label-overflows-flex-wrap.md)
 
 ## SVG
 
