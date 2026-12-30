@@ -46,3 +46,44 @@ db.select({
 返る行は 12 行でも、D1 の中では期間内の記録と明細をすべてたどる。課金の対象になる読み取り行数は、記録の数に応じて増える。
 
 `(owner_id, occurred_at)` のインデックスがあれば、期間の外はたどらない。手元の SQLite に 3 年分（1 日 4 件・明細 2 つずつを 3 人分）を入れ、1 人の 1 年分を集計すると約 2ms だった。D1 での時間は測っていない。`EXPLAIN QUERY PLAN` で、記録が `SEARCH ... USING INDEX (owner_id=? AND occurred_at>? AND occurred_at<?)` になっていることを確かめておく。
+
+## いくつかのテーブルで使い回す
+
+テーブルごとに違うのは、内側の `FROM`・`JOIN`・`WHERE` だけ。内側の列・`GROUP BY`・`HAVING` と、外側の文を関数にすると、テーブルを足すときに書くものが少なくなる。
+
+```ts
+import { count, eq, max, sql } from "drizzle-orm";
+import type { SQLiteColumn, SubqueryWithSelection } from "drizzle-orm/sqlite-core";
+
+function dayColumns(ownerId: SQLiteColumn, occurredAt: SQLiteColumn, amount: SQLiteColumn) {
+  return {
+    ownerId: sql<string>`${ownerId}`.as("owner_id"),
+    month: sql<string>`strftime('%Y-%m', ${occurredAt}, 'unixepoch')`.as("month"),
+    amount: sql<number>`sum(${amount})`.as("amount"),
+    latestAt: sql<number>`max(${occurredAt})`.as("latest_at"),
+  };
+}
+
+const isKnownDay = (amount: SQLiteColumn) => eq(count(), count(amount));
+
+function monthlyAverages(
+  db: Db,
+  days: SubqueryWithSelection<ReturnType<typeof dayColumns>, "days">,
+) {
+  return db
+    .select({
+      ownerId: days.ownerId,
+      month: days.month,
+      average: sql<number>`avg(${days.amount})`.as("average"),
+      latestAt: sql`${max(days.latestAt)}`
+        .mapWith((seconds: number) => new Date(seconds * 1000))
+        .as("latest_record_at"),
+    })
+    .from(days)
+    .groupBy(sql`${days.ownerId}`, sql`${days.month}`);
+}
+```
+
+- **サブクエリを引数で受け取る型は、`SubqueryWithSelection<列の型, 別名>`。** 列を作る関数の `ReturnType` を渡せば、列を足したときに書き直さなくてよい。別名（`.as("days")` の文字列）も型に入るため、呼ぶ側で同じ名前にする。
+- **`.mapWith(列)` は、列の型が具体的なときしか使えない。** 引数を `SQLiteColumn` で受け取り、それを `mapWith` に渡すと、値の型が `unknown` になる。`(seconds: number) => new Date(seconds * 1000)` のように、変換する関数を渡せば型が決まる。`mode: "timestamp"` の列は秒なので、1000 を掛ける。
+- 内側の列を `sql` で作ると、どのテーブルの列を渡しても同じ型になる。外側の文が 1 つで済むのはこのため。
