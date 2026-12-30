@@ -183,6 +183,7 @@
 - [記録の間隔や回数から「いつもと違う」を伝えるときの、誤った知らせを減らす](typescript/detect-unusual-from-event-logs.md)
 - [不定期に量った値から、「この1ヶ月で0.25kg減りました」のような増減を伝える](typescript/compare-irregular-measurements.md)
 - [状態の変更の履歴から、「6日で解消しました」のような日数を伝える](typescript/durations-from-status-history.md)
+- [「14回のうち13回できました」を、予定の回数と記録から求める](typescript/adherence-from-schedule-and-records.md)
 
 ## GitHub
 
