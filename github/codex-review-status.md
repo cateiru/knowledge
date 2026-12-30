@@ -26,6 +26,7 @@ Codex のアカウントは `chatgpt-codex-connector[bot]`（GraphQL では `cha
 - 完了: 最新のコミットより後に付いた 👍 があるか、`Didn't find any major issues` のコメントの `Reviewed commit:` が最新のコミットと一致する。
   - 👍 は古いコミットのときのものが残るので、`created_at` を最新のコミットの日時と比べる。
   - 👍 の代わりに `Didn't find any major issues` のコメントだけが付くことがあった。どちらも完了として扱う。
+  - 日時の比較だけでは、手元でコミットしてから push するまでのあいだに前のコミットへ付いた 👍 を、新しいコミットのものと取り違えるおそれがある。マージしてよいかを決めるときは、下の「マージしてよいかを判定する」のやり方を使う。
 - 指摘あり: 未解決のレビュースレッドがあるか、最新のコミットより後に `codex-code-review-finding` のコメントがある。
 - 止まっている: 要約の `commit_sha` が最新のコミットで `status` が `completed` なのに、👍 もコメントも付かない。実際に、指摘を直して push したあとのレビューが完了表示のまま 👍 が付かない PR があった。
   - このときは PR に `@codex review` とコメントすると、もう一度レビューされる（要約のコメントに書かれている起動方法）。日本語で「@codex レビューして」と書いてもレビューされた。
@@ -55,6 +56,24 @@ gh api graphql -f query='
     }
   }' -F owner=<owner> -F name=<repo> -F pr=<pr>
 ```
+
+### マージしてよいかを判定する
+
+2026年12月に、下書きの PR で、👍 が付いているのに、レビューされたのは前のコミットということがあった。後から push したコミットはレビューされず、前の 👍 と要約が残っていた。見た目では、レビューが通っているように見える。
+
+👍 の有無ではなく、要約の `commit_sha` が今の head と同じかで判定する。最近の 8 本のマージ済みの PR では、どれも指摘なしで終わると `status` が `completed`、`has_any_findings` が `false` になり、`commit_sha` は head と一致していた。
+
+```sh
+head=$(gh pr view <pr> --json headRefOid -q .headRefOid)
+gh api --paginate 'repos/<owner>/<repo>/issues/<pr>/comments?per_page=100' | jq -s --arg head "$head" '
+  [add[] | select(.user.login | test("chatgpt-codex-connector")) | .body
+   | capture("codex-review-state:v1 (?<s>\\{.*\\}) *-->") | .s | fromjson | .code_review] | last
+  | .commit_sha == $head and .status == "completed" and .has_any_findings == false'
+```
+
+- 要約が `running` のまま更新されず、`Didn't find any major issues` のコメントだけが付いた PR もあった。`Reviewed commit:` が head の先頭 10 文字と一致するコメントがあれば、それも通ったものとして扱う。
+- レビューが通っても、CI は終わっていないことがある。`gh pr checks` に `pending` がないことも確かめる。
+- マージには `gh pr merge <pr> --match-head-commit <確かめた SHA>` を使う。確かめた後に push されていれば、マージされない。
 
 ## 指摘に対応したあと
 
