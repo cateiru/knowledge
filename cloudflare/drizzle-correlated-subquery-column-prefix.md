@@ -63,3 +63,25 @@ db.select({
 ```
 
 - 列名を文字列で書くため、スキーマの列名を変えても型では気づけない。サブクエリの結果をテストで確かめておく（このときは、`NULL` が返るテストの失敗で気づいた）。
+
+## 追記：別の `sql` に分けてから入れると、表名が残る（2026年12月）
+
+複数のテーブルを JOIN したサブクエリを 1 つの列として読もうとして、同じ問題が別の形で出た。両方のテーブルに `user_id` があり、
+表名が省かれたため、次のエラーになった。
+
+```text
+ambiguous column name: user_id
+```
+
+表名が省かれるのは、フィールドの `sql` の**すぐ下**に書いた列だけだった。`and(...)` や別の `sql` の中に入れた列は、そのまま残る。
+サブクエリを先に別の `sql` として作り、フィールドではそれを埋め込むだけにすると、`${logs.userId}` のような書き方のまま動いた。
+
+```ts
+const summary = sql`
+  SELECT count(DISTINCT ${logs.userId}) FROM ${logs}
+  INNER JOIN ${members} ON ${members.userId} = ${logs.userId}`;
+
+db.select({ memberCount: sql<number>`(${summary})`.as("member_count") }).from(...);
+```
+
+列名を文字列で書かずに済むため、スキーマの列名を変えたときに型で気づける。`sql.identifier` を使うより、先にこちらを試すとよい。

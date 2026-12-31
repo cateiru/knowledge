@@ -72,3 +72,29 @@ SELECT json_group_array(DISTINCT date(at, 'unixepoch')) FROM (<UNION ALL の文>
 
 `date(..., 'unixepoch')` は UTC の日付になる。日本時間の数字を UTC として保存しているならそのままでよいが、実際の UTC の日時を
 保存しているなら、時差を足してから日付にする。
+
+## 種類をまたいで、操作の履歴を結合する
+
+「この 30 日の記録を、何人で何件付けたか」を、記録のテーブルとは別の履歴テーブル（`record_type`・`record_id`・`action`・`user_id`）
+から数えた。先に記録の ID を読んで `IN (...)` に並べると、バインドパラメーターの上限（100 個）に当たる。種類と ID も
+`UNION ALL` の列に入れておき、SQL の中で結合する。
+
+```sql
+SELECT json_object('members', count(DISTINCT logs.user_id), 'records', count(*))
+FROM (
+  SELECT occurred_at AS at, 'type_a' AS record_type, id AS record_id FROM type_a WHERE parent_id = ? AND occurred_at >= ?
+  UNION ALL
+  SELECT ... /* 種類の数だけ。5 個を超えたら入れ子にする */
+) AS records
+INNER JOIN logs ON logs.record_type = records.record_type
+  AND logs.record_id = records.record_id
+  AND logs.action = 'create'
+```
+
+- sql.js に 6 万件の記録と履歴を入れて `EXPLAIN QUERY PLAN` を見ると、`UNION ALL` の側を先に読み（それぞれの日時のインデックスで
+  期間の分だけ）、履歴は `(record_type, record_id)` のインデックスで 1 件ずつ引いていた。結合の順番を固定する書き方
+  （`CROSS JOIN`）は要らなかった。D1 の読み取り行数は計測していない
+- 期間は、履歴を作った日時ではなく、記録の日時で絞った。履歴の日時にはインデックスがなく、そちらで絞ると履歴をすべて読むことになる。
+  そのため、古い日付の記録を後から付けた分は入らない。どちらの日時で数えたかを、仕様として書き残しておく
+- 人ごとの件数を見せない機能なら、集計した 2 つの数だけを SQL から返す。人ごとの行をアプリまで読み出さなければ、あとから応答に
+  混ざることもない
