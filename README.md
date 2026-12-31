@@ -189,6 +189,7 @@
 - [「予約の日を過ぎました」「次の予約はあと21日です」を、記録だけから決める](typescript/appointment-reminders-from-records.md)
 - [「1年前のきょうのメモがあります」を、記録から決める](typescript/on-this-day-from-records.md)
 - [「30日続けて記録しています」「あと14日で誕生日です」を、日付から決める](typescript/streaks-and-milestones.md)
+- [種類の違う記録を組み合わせて、「症状が出た日は、食事が少なめでした」を伝える](typescript/compare-across-record-types.md)
 
 ## GitHub
 
