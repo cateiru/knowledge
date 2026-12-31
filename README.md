@@ -30,6 +30,8 @@
 - [静的なサイトに Cloudflare Web Analytics のビーコンを手で埋め込む](cloudflare/web-analytics-manual-embed.md)
 - [D1 のバインドパラメーターの上限（100 個）を超えて 500 になる](cloudflare/d1-bound-parameter-limit.md)
 - [D1 で、6 個以上の SELECT を UNION ALL でつなげる](cloudflare/d1-compound-select-limit.md)
+- [D1（SQLite）で、相関サブクエリの IN が件数の 2 乗の行を読む](cloudflare/d1-correlated-in-vs-exists.md)
+- [D1 で、求めた結果を「元のデータが変わるまで」残す（トリガーで番号を増やす）](cloudflare/d1-trigger-invalidated-cache.md)
 - [「日本時間の数字を UTC として保存した日時」と実際の UTC の日時を、1 つの順に並べる](cloudflare/d1-sort-naive-and-real-utc.md)
 - [ダッシュボードでシークレットを変えると、プレビューのコードが本番に出ることがある](cloudflare/secret-edit-deploys-latest-uploaded-version.md)
 - [ハッシュで保存していたメールアドレスを、平文の列へ段階的に移す](cloudflare/d1-hashed-email-to-plain-column.md)
