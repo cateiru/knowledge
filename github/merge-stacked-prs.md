@@ -40,6 +40,15 @@ gh api repos/<owner>/<repo>/pulls/<番号>/merge-async/<UUID>
 - GitHub のドキュメントによると、スタックの PR では、その PR より下（main 側）の開いている PR もまとめてマージされる。
   一番下の PR から 1 本ずつマージすれば、ほかの PR を巻き込まない。
 
+### ふつうの `gh pr merge` で済んだこともある
+
+base を前の PR のブランチにしただけの 2 本の PR は、`gh pr merge <番号> --merge --match-head-commit <SHA>` でそのままマージできた
+（2026年12月、gh 2.108.0）。下の PR をマージすると、上の PR の base は自動で main に変わり、head は載せ直されなかった。
+head が同じなので、すでに通っていた CI とレビューの結果もそのまま使えた。
+
+違いは、GitHub がその PR をスタックとして扱っているかどうかだと考えられる（確かめてはいない）。
+先に `gh pr merge` を試し、`part of a stack` で断られたら `merge-async` を使えばよい。
+
 ## マージのたびに、上の PR が載せ直される
 
 PR をマージすると、その上の PR は GitHub が自動で main の上に載せ直した。

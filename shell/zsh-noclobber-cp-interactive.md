@@ -77,3 +77,19 @@ gh api graphql -f query='query { repository(owner:"<owner>", name:"<repo>") { pu
 
 - 取得のリダイレクトを `>|` にするか、毎回新しいファイル名（`mktemp` など）を使う。
 - 取得と書き換えを `&&` でつなぎ、取得に失敗したら先に進まないようにする。
+
+## まだないファイルへの `>>` も失敗する
+
+`noclobber` を有効にした zsh では、追記の `>>` も、ファイルがまだないと失敗する（2026年12月に zsh で確かめた）。
+エラーは「そのようなファイルやディレクトリはありません」で、`noclobber` のせいだとは読み取れない。
+
+```sh
+zsh -fc 'setopt noclobber; echo a >> new.txt'
+# zsh:1: そのようなファイルやディレクトリはありません: new.txt
+```
+
+- リダイレクトに失敗したコマンドは、実行されない。`for f in *.sql; do sqlite3 test.db < $f 2>> err.txt; done` のように書くと、
+  エラーの記録先がないだけで、中のコマンドが 1 つも動かない。
+- 直し方は、`>>|` と書くか、`setopt append_create` を付ける。
+- bash の `noclobber` では、`>>` は失敗しない。長いスクリプトは、ファイルに書いて `bash script.sh` で実行すると、
+  利用者の zsh の設定に左右されない。

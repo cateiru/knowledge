@@ -189,6 +189,7 @@
 
 ## GitHub
 
+- [gh issue view --comments をパイプやスクリプトで使うと、本文が出ない](github/gh-view-comments-hides-body.md)
 - [PR のレビューコメントに、スレッドの返信として答える](github/reply-to-review-comments.md)
 - [Codex の PR 自動レビューが終わったかを gh で判定する](github/codex-review-status.md)
 - [gh の statusCheckRollup には、取り消された古い CI も残る](github/status-check-rollup-cancelled.md)
