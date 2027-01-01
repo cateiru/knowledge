@@ -227,6 +227,7 @@
 - [iPhone の Safari で、写真の選択欄から HEIC が届くか JPEG が届くか](web/ios-safari-heic-file-input.md)
 - [一覧の並べ替えを「上へ」「下へ」のボタンで作る](web/reorder-list-with-buttons.md)
 - [フォームの中のカードを dnd-kit で並べ替える（React）](web/reorder-form-cards-with-dnd-kit.md)
+- [応えるまで繰り返すリマインダーを、1 行の書き換えで送り直す](web/escalating-reminder-single-row.md)
 
 ## Playwright
 
@@ -251,6 +252,7 @@
 - [`startTransition` の await のあとの表示が、送信中の表示より先に出てテストが落ちる](vitest/async-transition-pending-race.md)
 - [大きな Uint8Array を toEqual で比べると、CI でときどきタイムアウトする](vitest/large-typed-array-to-equal-timeout.md)
 - [Vitest で「Cannot use GraphQLObjectType from another module or realm」になる](vitest/graphql-another-module-or-realm.md)
+- [テストデータの「先の日時」を固定すると、その日を過ぎてから落ちる](vitest/fixed-future-date-time-bomb.md)
 
 ## VRT
 
