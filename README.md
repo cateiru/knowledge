@@ -161,6 +161,7 @@
 ## Node.js
 
 - [node-build の定義が古くて、nodenv で Node.js を入れられないとき](node/nodenv-install-from-tarball.md)
+- [手元の Node.js が `.node-version` より古いと、一部のテストだけが落ちる](node/run-tests-with-node-version-file.md)
 - [Node.js の型ストリップで、拡張子なしで import し合う .ts を読む](node/register-hooks-extensionless-ts.md)
 - [Vite は、モノレポのルートの PostCSS の設定も読む](node/vite-postcss-config-workspace-root.md)
 
