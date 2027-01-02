@@ -39,7 +39,7 @@ resource "cloudflare_zone_setting" "always_use_https" {
 }
 ```
 
-先に `cf` で有効にした場合、state にはまだ入っていない。次の apply で取り込むだけになり、値の変更は出ない見込み（plan ではまだ確かめていない）。
+先に `cf` で有効にした場合、state にはまだ入っていない。次の apply で取り込むだけになり、値の変更は出なかった（`Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`）。
 API トークンには Zone Settings の権限が要る。
 
 state を手元のファイルに置いている場合は、state のないマシンで apply しない。`import` ブロックがあると通ってしまい、state が 2 つに分かれる。
