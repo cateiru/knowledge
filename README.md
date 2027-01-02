@@ -208,6 +208,10 @@
 - [積み上げ PR（スタック）をマージする](github/merge-stacked-prs.md)
 - [大きな issue を、多くの子 issue（sub-issue）に分ける](github/create-many-sub-issues.md)
 
+## Xcode
+
+- [Xcode 27 の project.xcproj をコマンドで編集し、GitHub Actions でビルドする](xcode/project-xcproj.md)
+
 ## Web
 
 - [フォームの多いページが、パスワードマネージャーの拡張機能で固まる](web/password-manager-form-scan.md)
