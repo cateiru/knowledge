@@ -212,6 +212,7 @@
 
 - [Xcode 27 の project.xcproj をコマンドで編集し、GitHub Actions でビルドする](xcode/project-xcproj.md)
 - [Web の SVG アイコンを、色を差し替えられる形で SwiftUI に持ち込む](xcode/swiftui-svg-illustrations.md)
+- [SwiftUI のアプリに Apollo iOS を入れて GraphQL を読み書きする](xcode/apollo-ios-graphql.md)
 
 ## Web
 
