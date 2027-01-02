@@ -26,6 +26,7 @@
 - [D1 のマイグレーションを本番に手動で適用する](cloudflare/d1-remote-migrations.md)
 - [D1（SQLite）の JSON 列から、特定のキーだけを外す](cloudflare/d1-json-remove-key.md)
 - [ゾーンのキャッシュ状態をコマンドラインから集計する](cloudflare/cache-status-analytics.md)
+- [Workers の静的アセットを http から https へ転送する（Always Use HTTPS）](cloudflare/always-use-https.md)
 - [Cloudflare Web Analytics が送る情報を確かめる](cloudflare/web-analytics-sent-data.md)
 - [静的なサイトに Cloudflare Web Analytics のビーコンを手で埋め込む](cloudflare/web-analytics-manual-embed.md)
 - [D1 のバインドパラメーターの上限（100 個）を超えて 500 になる](cloudflare/d1-bound-parameter-limit.md)
